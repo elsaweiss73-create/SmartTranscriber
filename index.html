@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartTranscriber</title><link rel="stylesheet" href="styles.css">
+</head>
+<body><main class="app">
+<header><div class="mark">ST</div><div><h1>SmartTranscriber</h1><p>מתמלל שמבין את ההקשר</p></div></header>
+<section class="panel controls"><label for="language">שפת דיבור</label><select id="language"><option value="he-IL">עברית</option><option value="en-US">English</option></select><button id="start">🎙️ התחל להקליט</button><button id="stop" class="secondary" disabled>עצור</button><span id="status">מוכן</span></section>
+<section class="panel"><div class="section-title"><h2>התמלול המקורי</h2><small>כפי שזוהה בדיבור</small></div><textarea id="raw" placeholder="הטקסט שזוהה יופיע כאן..."></textarea></section>
+<section class="panel"><div class="section-title"><h2>התמלול החכם</h2><small>אחרי תיקון לפי המילון האישי</small></div><textarea id="smart" placeholder="הגרסה המתוקנת תופיע כאן..."></textarea><div id="changes" class="changes">עדיין אין תיקונים.</div><div class="actions"><button id="apply">החל תיקונים</button><button id="undo" class="secondary">בטל תיקונים</button><button id="copy" class="secondary">העתק טקסט</button></div></section>
+<section class="panel"><div class="section-title"><h2>המילון האישי</h2><small>לומד את המילים והשמות שלך</small></div><div class="dictionary-form"><input id="wrong" placeholder="מה המתמלל כתב"><span>←</span><input id="right" placeholder="מה התכוונת לומר"><button id="add">הוסף</button></div><ul id="dictionary"></ul></section>
+<footer>בגרסה הראשונה המילון נשמר במכשיר שלך בלבד.</footer>
+</main><script src="app.js"></script></body></html>
