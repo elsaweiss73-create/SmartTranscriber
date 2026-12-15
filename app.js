@@ -7,7 +7,11 @@ const contextualRules = [
   {name:'סבן', test:t=>/זבל(?=\s*(?:מתנשקת|מתנשקות|וסבן|סבל))/u.test(t), replace:t=>t.replace(/זבל(?=\s*(?:מתנשקת|מתנשקות|וסבן|סבל))/gu,'סבן')}
 ];
 let dictionary = {...defaults};
-try { dictionary = {...defaults, ...(JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {})}; } catch {}
+try {
+  const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('st-dictionary') || '{}';
+  dictionary = {...defaults, ...(JSON.parse(saved) || {})};
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(dictionary));
+} catch {}
 let recognition = null;
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(dictionary));renderDictionary();}
