@@ -38,6 +38,21 @@ $('raw').addEventListener('input',preview);
 $('apply').onclick=()=>{preview();$('status').textContent='התיקונים הוצעו — בדוק את התוצאה לפני שימוש.';};
 $('undo').onclick=()=>{$('smart').value=$('raw').value;$('changes').textContent='התיקונים בוטלו.';};
 $('add').onclick=()=>{const a=$('wrong').value.trim(),b=$('right').value.trim();if(!a||!b||a===b)return;dictionary[a]=b;save();$('wrong').value='';$('right').value='';preview();$('status').textContent='נשמר במילון האישי במכשיר הזה.';};
+$('ai-correct').onclick=async()=>{
+  const transcript=$('raw').value.trim();
+  if(!transcript){$('status').textContent='אין טקסט לתיקון.';return;}
+  const button=$('ai-correct');button.disabled=true;$('status').textContent='ה-AI בודק את התמלול…';
+  try{
+    const response=await fetch('/api/correct',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({transcript,dictionary})});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'שגיאה בתיקון');
+    $('smart').value=data.correctedText;
+    const notes=(data.corrections||[]).map(x=>x.original+' ← '+x.corrected+(x.reason?' ('+x.reason+')':''));
+    $('changes').textContent=notes.length?'תיקוני AI מוצעים: '+notes.join(' · '):'ה-AI לא מצא תיקונים ברורים.';
+    $('status').textContent='בדיקת AI הסתיימה. המקור נשמר ללא שינוי.';
+  }catch(error){$('status').textContent=error.message||'שגיאה בחיבור ל-AI.';}
+  finally{button.disabled=false;}
+};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('smart').value);$('status').textContent='הטקסט המתוקן הועתק.';}catch(e){$('smart').select();$('status').textContent='סמן והעתק ידנית — ההעתקה האוטומטית אינה זמינה.';}};
 $('clear').onclick=()=>{$('raw').value='';$('smart').value='';$('changes').textContent='עדיין אין תיקונים.';$('status').textContent='הטקסט נוקה.';};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
