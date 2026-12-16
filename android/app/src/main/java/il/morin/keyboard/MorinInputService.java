@@ -253,7 +253,7 @@ public final class MorinInputService extends InputMethodService {
                 @Override public void onResults(Bundle data){
                     if(!valid())return;
                     String text=best(data);
-                    if(!text.isEmpty())appendFinal(text);
+                    if(!text.isEmpty())appendFinal(original(data,text),text);
                     awaiting=false;destroyRecognizer();recognitionGeneration++;
                     refreshPreview("");
                     if(active&&!text.isEmpty()&&SystemClock.elapsedRealtime()-sessionStarted<90000&&raw.length()<3600){
@@ -285,8 +285,18 @@ public final class MorinInputService extends InputMethodService {
         ArrayList<String> results=data==null?null:data.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
         return results==null||results.isEmpty()||results.get(0)==null?"":results.get(0).trim();
     }
-    private void appendFinal(String text){
-        String candidate=text;
+    private String original(Bundle data,String formattedText){
+        ArrayList<String> results=data==null?null:data.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+        if(Build.VERSION.SDK_INT>=33&&store.prefs.getBoolean("punctuation",true)&&results!=null&&results.size()==2&&results.get(1)!=null){
+            String candidate=results.get(1).trim();
+            // Android's formatting mode returns formatted then raw; an engine that ignores
+            // formatting may instead return N-best guesses, so accept only the same words.
+            if(CorrectionEngine.wordsOnly(candidate).equalsIgnoreCase(CorrectionEngine.wordsOnly(formattedText)))return candidate;
+        }
+        return formattedText;
+    }
+    private void appendFinal(String text,String preferredFormatting){
+        String candidate=preferredFormatting;
         if(store.prefs.getBoolean("punctuation",true)){
             for(Pause p:pauses)candidate=CorrectionEngine.applyPause(candidate,p.prefix,p.longPause);
         }
@@ -316,7 +326,7 @@ public final class MorinInputService extends InputMethodService {
             try{speech.stopListening();}catch(RuntimeException e){awaiting=false;destroyRecognizer();refreshPreview("");}
             long token=recognitionGeneration;
             handler.postDelayed(()->{if(awaiting&&token==recognitionGeneration){
-                if(!lastPartial.isEmpty())appendFinal(lastPartial);
+                if(!lastPartial.isEmpty())appendFinal(lastPartial,lastPartial);
                 awaiting=false;destroyRecognizer();recognitionGeneration++;setStatus("תוצאה חלקית — מומלץ לבדוק");refreshPreview("");
             }},3500);
         }else{awaiting=false;setStatus("בדוק את התמלול והכנס אותו");refreshPreview("");}
