@@ -1,0 +1,61 @@
+package il.morin.keyboard;
+
+import android.Manifest;
+import android.app.*;
+import android.content.*;
+import android.content.pm.PackageManager;
+import android.os.Bundle;
+import android.provider.Settings;
+import android.view.*;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.*;
+
+public final class SetupActivity extends Activity {
+    private PersonalStore store;
+    private TextView count;
+    private int dp(float x){return (int)(x*getResources().getDisplayMetrics().density+.5f);}
+    private TextView text(String t,int size){TextView v=new TextView(this);v.setText(t);v.setTextSize(size);v.setPadding(0,dp(6),0,dp(6));return v;}
+    private Button button(String t,Runnable run){Button b=new Button(this);b.setText(t);b.setAllCaps(false);b.setOnClickListener(v->run.run());return b;}
+    private void toggle(LinearLayout root,String label,String key,boolean def){
+        Switch s=new Switch(this);s.setText(label);s.setChecked(store.prefs.getBoolean(key,def));
+        s.setOnCheckedChangeListener((v,b)->store.prefs.edit().putBoolean(key,b).apply());root.addView(s);
+    }
+    @Override public void onCreate(Bundle state){
+        super.onCreate(state);store=new PersonalStore(this);
+        ScrollView scroll=new ScrollView(this);LinearLayout root=new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);root.setPadding(dp(22),dp(22),dp(22),dp(22));
+        root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);scroll.addView(root);setContentView(scroll);
+        TextView title=text("Morin Keyboard",28);title.setTextColor(0xff176b65);root.addView(title);
+        root.addView(text("הפעל את המקלדת והתחל להכתיב בכל אפליקציה.",17));
+        root.addView(button("1. הפעלת המקלדת",()->startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))));
+        root.addView(button("2. בחירת Morin Keyboard",()->((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).showInputMethodPicker()));
+        root.addView(button("3. אישור מיקרופון",()->{
+            if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED)
+                requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},5);
+            else Toast.makeText(this,"המיקרופון כבר מאושר",Toast.LENGTH_SHORT).show();
+        }));
+        root.addView(text("הכתבה ופרטיות",21));
+        root.addView(text("ההכתבה מופעלת רק בלחיצה על המיקרופון ונעצרת במעבר אפליקציה או שדה. אין שרת של Morin, אין API בתשלום ואין הרשאת אינטרנט במקלדת. זיהוי הקול המקומי תלוי במנוע ובשפות המותקנות במכשיר. אם תאפשר את מנוע המערכת, הוא עשוי לעבד קול בענן לפי הגדרותיו.",14));
+        toggle(root,"אפשר מנוע דיבור של המערכת כשאין זיהוי מקומי","system_speech",false);
+        toggle(root,"השתמש בטקסט של שדה העריכה הנוכחי לתיקון מקומי","field_context",true);
+        toggle(root,"פיסוק חכם והפסקות","punctuation",true);
+        toggle(root,"ניקוד השם מורין","name_niqqud",false);
+        root.addView(text("מילון אישי",21));
+        count=text("",14);root.addView(count);refreshCount();
+        EditText wrong=new EditText(this);wrong.setHint("כפי שתומלל");root.addView(wrong);
+        EditText right=new EditText(this);right.setHint("כפי שהתכוונת (אפשר גם ניקוד)");root.addView(right);
+        root.addView(button("למד תיקון בכל האפליקציות",()->{
+            if(store.learn("*",wrong.getText().toString(),right.getText().toString())){
+                wrong.setText("");right.setText("");refreshCount();
+                Toast.makeText(this,"התיקון נשמר במכשיר",Toast.LENGTH_SHORT).show();
+            }else Toast.makeText(this,"לא נשמר: בדוק את שתי המילים או הביטויים",Toast.LENGTH_LONG).show();
+        }));
+        root.addView(button("מחק את כל התיקונים האישיים",()->new AlertDialog.Builder(this)
+                .setMessage("למחוק את כל התיקונים שנלמדו?").setNegativeButton("ביטול",null)
+                .setPositiveButton("מחק",(d,w)->{store.clear();refreshCount();}).show()));
+        root.addView(text("במקלדת: הכתבה → בדיקת המקור או התיקון → הכנסה לשדה. לתיקון אישי, תקן את הטקסט, סמן את כל המשפט המתוקן ולחץ למד.",14));
+        root.addView(text("גרסת ניסוי 0.1.0 • עברית ואנגלית",13));
+    }
+    @Override protected void onResume(){super.onResume();if(count!=null)refreshCount();}
+    private void refreshCount(){int n=store.count();count.setText(n<0?"המילון המוצפן אינו זמין":n+" תיקונים אישיים נשמרו");}
+}
