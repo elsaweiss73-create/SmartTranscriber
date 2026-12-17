@@ -16,3 +16,5 @@ Read the latest dated development notes and android/README.md before changing th
 - Read [the technical record](2026-12-17%20-%20Model%20installation%20development.md) and [the archived technical dialogue](2026-12-17%20-%20Model%20selection%20and%20automatic%20installation.html). Earlier conversations not available in the current context are not reconstructed. All public notes contain synthetic tests and technical project decisions only. Signing secrets are never committed.
 
 - [Galaxy A07 test readiness](2026-12-17%20-%20Galaxy%20A07%20test%20readiness.html): ARM64 compatibility checked; 4GB RAM may be marginal, physical device validation still pending.
+
+- [Hybrid local and remote inference proposal](2026-12-17%20-%20Hybrid%20local%20and%20remote%20inference%20proposal.html): optional server fallback after real-device measurements; consent and cost limits, no deployment yet.
