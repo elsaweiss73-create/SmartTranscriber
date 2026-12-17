@@ -26,3 +26,5 @@ Read the latest dated development notes and android/README.md before changing th
 - [Text correction benchmark review](2026-12-17%20-%20Text%20correction%20benchmark%20review.html): actual 14-case outcomes, three limitations, need for expanded independent language corpus and physical-device tests.
 
 - [Language challenge corpus](2026-12-17%20-%20Language%20challenge%20corpus.html): 71 annotated harder text cases, both pinned models versus rule-only baseline; CI results pending; APK unchanged.
+
+- [Guard oracle diagnostic](2026-12-17%20-%20Guard%20oracle%20diagnostic.html): actual local Java test; 15/71 rule-exact, 41 of 56 errors had all target proposals blocked; false-positive name substitution documented. Real-language model CI running separately.

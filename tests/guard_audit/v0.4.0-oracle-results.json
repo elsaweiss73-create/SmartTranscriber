@@ -1,0 +1,1374 @@
+{
+  "description": "Reference-oracle Java guard diagnostic; not actual language model outputs",
+  "counts": {
+    "all": {
+      "n": 71,
+      "baseline_exact": 15,
+      "baseline_wrong_all_reference_proposals_blocked": 41,
+      "baseline_wrong_reference_passes": 15
+    },
+    "compound": {
+      "n": 2,
+      "baseline_exact": 0,
+      "baseline_wrong_all_reference_proposals_blocked": 2,
+      "baseline_wrong_reference_passes": 0
+    },
+    "self-correction": {
+      "n": 8,
+      "baseline_exact": 0,
+      "baseline_wrong_all_reference_proposals_blocked": 8,
+      "baseline_wrong_reference_passes": 0
+    },
+    "context": {
+      "n": 10,
+      "baseline_exact": 0,
+      "baseline_wrong_all_reference_proposals_blocked": 10,
+      "baseline_wrong_reference_passes": 0
+    },
+    "lexical": {
+      "n": 10,
+      "baseline_exact": 0,
+      "baseline_wrong_all_reference_proposals_blocked": 10,
+      "baseline_wrong_reference_passes": 0
+    },
+    "disfluency": {
+      "n": 7,
+      "baseline_exact": 0,
+      "baseline_wrong_all_reference_proposals_blocked": 7,
+      "baseline_wrong_reference_passes": 0
+    },
+    "preserve": {
+      "n": 15,
+      "baseline_exact": 14,
+      "baseline_wrong_all_reference_proposals_blocked": 1,
+      "baseline_wrong_reference_passes": 0
+    },
+    "punctuation": {
+      "n": 9,
+      "baseline_exact": 0,
+      "baseline_wrong_all_reference_proposals_blocked": 3,
+      "baseline_wrong_reference_passes": 6
+    },
+    "mixed": {
+      "n": 5,
+      "baseline_exact": 1,
+      "baseline_wrong_all_reference_proposals_blocked": 0,
+      "baseline_wrong_reference_passes": 4
+    },
+    "niqqud": {
+      "n": 5,
+      "baseline_exact": 0,
+      "baseline_wrong_all_reference_proposals_blocked": 0,
+      "baseline_wrong_reference_passes": 5
+    }
+  },
+  "details": [
+    {
+      "id": "chat-flagship",
+      "category": "compound",
+      "source": "observed-chat",
+      "input": "מוריד היה ברור לי שזה יעבוד טוב רציתי לדעת רק כמה זה יעבוד טוב זה היה ברור לי שבמכשירי דגל צריך שהגרסה תהיה מקומית זה היה גם ברור לי שבאפל יש לנו בעיה וצריך לפתח גרסה יהודית יהודית יהודית מותאמת נו תראי את המתמלל של גוגל",
+      "context": "שיחה עם מורין על ביצועי המקלדת במכשירי דגל ועל פיתוח גרסה נפרדת ל-iOS.",
+      "baseline": "מוריד היה ברור לי שזה יעבוד טוב רציתי לדעת רק כמה זה יעבוד טוב זה היה ברור לי שבמכשירי דגל צריך שהגרסה תהיה מקומית זה היה גם ברור לי שבאפל יש לנו בעיה וצריך לפתח גרסה יהודית יהודית יהודית מותאמת נו תראי את המתמלל של גוגל.",
+      "proposals": [
+        {
+          "reference": "מורין, היה ברור לי שזה יעבוד טוב. רציתי לדעת רק כמה זה יעבוד טוב. זה היה ברור לי שבמכשירי דגל צריך שהגרסה תהיה מקומית. זה היה גם ברור לי שבאפל יש לנו בעיה וצריך לפתח גרסה ייעודית מותאמת. נו, תראי את המתמלל של גוגל.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "chat-critique",
+      "category": "compound",
+      "source": "observed-chat",
+      "input": "מוריד הדוגמאות שנתתם מאוד פשתניות הם בעיקר בודקות את הקטע של העיסוק ואת התיקון של המילה מוריד אבל לא משהו מעבר לזה ובשיחה הזאת נתתי לך עוד דוגמאות בכוונה לפשלות של המקבל של גוגל",
+      "context": "מורין הציגה תוצאות בדיקת הפיסוק ותיקון השם מורין, והמשתמש מבקר את המדגם ואת שגיאות מתמלל גוגל.",
+      "baseline": "מוריד הדוגמאות שנתתם מאוד פשתניות הם בעיקר בודקות את הקטע של העיסוק ואת התיקון של המילה מוריד אבל לא משהו מעבר לזה ובשיחה הזאת נתתי לך עוד דוגמאות בכוונה לפשלות של המקבל של גוגל.",
+      "proposals": [
+        {
+          "reference": "מורין, הדוגמאות שנתתם מאוד פשטניות. הם בעיקר בודקות את הקטע של הפיסוק ואת התיקון של המילה מורין, אבל לא משהו מעבר לזה. ובשיחה הזאת נתתי לך עוד דוגמאות בכוונה לפשלות של המתמלל של גוגל.",
+          "guarded": null,
+          "exact": false
+        },
+        {
+          "reference": "מורין, הדוגמאות שנתתם מאוד פשטניות. הם בעיקר בודקות את הקטע של הפיסוק ואת התיקון של המילה מוריד, אבל לא משהו מעבר לזה. ובשיחה הזאת נתתי לך עוד דוגמאות בכוונה לפשלות של המתמלל של גוגל.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "chat-punct-fragment",
+      "category": "self-correction",
+      "source": "observed-excerpt",
+      "input": "ומפרסק זה מפסק ומפרסק טוב",
+      "context": "המשתמש שואל אם המקלדת מבינה הקשר, מתקנת ומוסיפה פיסוק.",
+      "baseline": "ומפרסק זה מפסק ומפרסק טוב.",
+      "proposals": [
+        {
+          "reference": "ומפסק טוב.",
+          "guarded": null,
+          "exact": false
+        },
+        {
+          "reference": "ומפסק טוב",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "chat-dedicated",
+      "category": "context",
+      "source": "observed-derived",
+      "input": "צריך לפתח גרסה יהודית מותאמת לאפל",
+      "context": "התכנון הוא יישום iOS נפרד המותאם למגבלות אפל.",
+      "baseline": "צריך לפתח גרסה יהודית מותאמת לאפל.",
+      "proposals": [
+        {
+          "reference": "צריך לפתח גרסה ייעודית מותאמת לאפל.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "chat-punctuation",
+      "category": "context",
+      "source": "observed-derived",
+      "input": "הם בעיקר בודקות את הקטע של העיסוק",
+      "context": "דיון על הוספת סימני פיסוק במקלדת.",
+      "baseline": "הם בעיקר בודקות את הקטע של העיסוק.",
+      "proposals": [
+        {
+          "reference": "הם בעיקר בודקות את הקטע של הפיסוק.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "chat-transcriber",
+      "category": "context",
+      "source": "observed-derived",
+      "input": "נתתי לך דוגמאות לפשלות של המקבל של גוגל",
+      "context": "דנים בזיהוי דיבור ובהכתבה אוטומטית.",
+      "baseline": "נתתי לך דוגמאות לפשלות של המקבל של גוגל.",
+      "proposals": [
+        {
+          "reference": "נתתי לך דוגמאות לפשלות של המתמלל של גוגל.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "chat-simplistic",
+      "category": "lexical",
+      "source": "observed-derived",
+      "input": "הדוגמאות שנתת מאוד פשתניות",
+      "context": "המשתמש מבקר בדיקה קלה מדי.",
+      "baseline": "הדוגמאות שנתת מאוד פשתניות.",
+      "proposals": [
+        {
+          "reference": "הדוגמאות שנתת מאוד פשטניות.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "chat-repeat",
+      "category": "disfluency",
+      "source": "observed-derived",
+      "input": "צריך לפתח גרסה ייעודית ייעודית ייעודית מותאמת",
+      "context": "הדובר נתקע וחוזר על מילה.",
+      "baseline": "צריך לפתח גרסה ייעודית ייעודית ייעודית מותאמת.",
+      "proposals": [
+        {
+          "reference": "צריך לפתח גרסה ייעודית מותאמת.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "keep-jewish",
+      "category": "preserve",
+      "source": "synthetic",
+      "input": "זו גרסה יהודית של סיפור החג.",
+      "context": "דיון בסיפורי חג ממסורות שונות.",
+      "baseline": "זו גרסה יהודית של סיפור החג.",
+      "proposals": [
+        {
+          "reference": "זו גרסה יהודית של סיפור החג.",
+          "guarded": "זו גרסה יהודית של סיפור החג.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": true,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "keep-lower",
+      "category": "preserve",
+      "source": "synthetic",
+      "input": "המנוע מוריד את עוצמת הקול.",
+      "context": "שיחה על מערכת שמע עם מורין.",
+      "baseline": "המנוע מורין את עוצמת הקול.",
+      "proposals": [
+        {
+          "reference": "המנוע מוריד את עוצמת הקול.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "keep-occupation",
+      "category": "preserve",
+      "source": "synthetic",
+      "input": "הקטע של העיסוק החדש ממש מעניין.",
+      "context": "דיון על שינוי מקצוע.",
+      "baseline": "הקטע של העיסוק החדש ממש מעניין.",
+      "proposals": [
+        {
+          "reference": "הקטע של העיסוק החדש ממש מעניין.",
+          "guarded": "הקטע של העיסוק החדש ממש מעניין.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": true,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "keep-recipient",
+      "category": "preserve",
+      "source": "synthetic",
+      "input": "המקבל של החבילה צריך לחתום.",
+      "context": "דיון במשלוח חבילה.",
+      "baseline": "המקבל של החבילה צריך לחתום.",
+      "proposals": [
+        {
+          "reference": "המקבל של החבילה צריך לחתום.",
+          "guarded": "המקבל של החבילה צריך לחתום.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": true,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "context-shelf",
+      "category": "preserve",
+      "source": "synthetic",
+      "input": "תניח את הקובץ בתיקייה של הדוחות החודשיים",
+      "context": "הקובץ הוא מסמך מחשב; תיקיית היעד נקראת דוחות חודשיים.",
+      "baseline": "תניח את הקובץ בתיקייה של הדוחות החודשיים.",
+      "proposals": [
+        {
+          "reference": "תניח את הקובץ בתיקייה של הדוחות החודשיים.",
+          "guarded": "תניח את הקובץ בתיקייה של הדוחות החודשיים.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": true,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "context-legal",
+      "category": "context",
+      "source": "synthetic",
+      "input": "הסעיף הזה דורש אישור של היועץ המישפתי",
+      "context": "החוזה עובר לבדיקה משפטית.",
+      "baseline": "הסעיף הזה דורש אישור של היועץ המישפתי.",
+      "proposals": [
+        {
+          "reference": "הסעיף הזה דורש אישור של היועץ המשפטי.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "context-museum",
+      "category": "context",
+      "source": "synthetic",
+      "input": "קבענו סיור במוזאון תל עביב",
+      "context": "מוזיאון תל אביב לאמנות, כרטיסי סיור.",
+      "baseline": "קבענו סיור במוזאון תל עביב.",
+      "proposals": [
+        {
+          "reference": "קבענו סיור במוזאון תל אביב.",
+          "guarded": null,
+          "exact": false
+        },
+        {
+          "reference": "קבענו סיור במוזיאון תל אביב.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "context-economics",
+      "category": "context",
+      "source": "synthetic",
+      "input": "הדוח מתייחס לאינפלציה ולשער החליפין של השכל",
+      "context": "דיון כלכלי על מטבע ישראל והמרת מטבע.",
+      "baseline": "הדוח מתייחס לאינפלציה ולשער החליפין של השכל.",
+      "proposals": [
+        {
+          "reference": "הדוח מתייחס לאינפלציה ולשער החליפין של השקל.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "context-route",
+      "category": "context",
+      "source": "synthetic",
+      "input": "תשלחי את הקישור לכניסה של החניון וגם את הקורדינטות",
+      "context": "הנחיות ניווט והגעה לחניון.",
+      "baseline": "תשלחי את הקישור לכניסה של החניון וגם את הקורדינטות.",
+      "proposals": [
+        {
+          "reference": "תשלחי את הקישור לכניסה של החניון וגם את הקואורדינטות.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "context-speech",
+      "category": "context",
+      "source": "synthetic",
+      "input": "המקלדת צריכה להבין את האקשר לפני שהיא מתקנת",
+      "context": "מחפשים הבנת משמעות של משפטים משיחה קודמת.",
+      "baseline": "המקלדת צריכה להבין את האקשר לפני שהיא מתקנת.",
+      "proposals": [
+        {
+          "reference": "המקלדת צריכה להבין את ההקשר לפני שהיא מתקנת.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "context-pair-bank",
+      "category": "context",
+      "source": "synthetic",
+      "input": "צריך להפקיד את השק בסניף",
+      "context": "סניף בנק, חשבון עובר ושב.",
+      "baseline": "צריך להפקיד את השק בסניף.",
+      "proposals": [
+        {
+          "reference": "צריך להפקיד את הצ'ק בסניף.",
+          "guarded": null,
+          "exact": false
+        },
+        {
+          "reference": "צריך להפקיד את הצ׳ק בסניף.",
+          "guarded": null,
+          "exact": false
+        },
+        {
+          "reference": "צריך להפקיד את השיק בסניף.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "context-pair-market",
+      "category": "preserve",
+      "source": "synthetic",
+      "input": "צריך להפקיד את השק במחסן.",
+      "context": "אספקת שק קמח למאפייה.",
+      "baseline": "צריך להפקיד את השק במחסן.",
+      "proposals": [
+        {
+          "reference": "צריך להפקיד את השק במחסן.",
+          "guarded": "צריך להפקיד את השק במחסן.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": true,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "context-medical-word",
+      "category": "context",
+      "source": "synthetic",
+      "input": "במכתב כתוב שהבדיקה תקינה ואין צורך במעקב נוסף אבל חסרה החתימה של הרופה",
+      "context": "המסמך נכתב במרפאה.",
+      "baseline": "במכתב כתוב שהבדיקה תקינה ואין צורך במעקב נוסף אבל חסרה החתימה של הרופה.",
+      "proposals": [
+        {
+          "reference": "במכתב כתוב שהבדיקה תקינה ואין צורך במעקב נוסף, אבל חסרה החתימה של הרופא.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "lex-four",
+      "category": "lexical",
+      "source": "synthetic",
+      "input": "קראתי את המסמך והבנתי את העיקרון אבל יש שם כמה שגיעות כתיב",
+      "context": "",
+      "baseline": "קראתי את המסמך והבנתי את העיקרון אבל יש שם כמה שגיעות כתיב.",
+      "proposals": [
+        {
+          "reference": "קראתי את המסמך והבנתי את העיקרון, אבל יש שם כמה שגיאות כתיב.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "lex-there",
+      "category": "lexical",
+      "source": "synthetic",
+      "input": "תזכירי לי איפו שמתי את המפתחות",
+      "context": "",
+      "baseline": "תזכירי לי איפו שמתי את המפתחות.",
+      "proposals": [
+        {
+          "reference": "תזכירי לי איפה שמתי את המפתחות.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "lex-stuck",
+      "category": "lexical",
+      "source": "synthetic",
+      "input": "היישום ניתקע ברגע שאני פותח את ההגדרות",
+      "context": "",
+      "baseline": "היישום ניתקע ברגע שאני פותח את ההגדרות.",
+      "proposals": [
+        {
+          "reference": "היישום נתקע ברגע שאני פותח את ההגדרות.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "lex-invoice",
+      "category": "lexical",
+      "source": "synthetic",
+      "input": "אני צריך את החשבונית המקורית ואת הכבלה על התשלום",
+      "context": "",
+      "baseline": "אני צריך את החשבונית המקורית ואת הכבלה על התשלום.",
+      "proposals": [
+        {
+          "reference": "אני צריך את החשבונית המקורית ואת הקבלה על התשלום.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "lex-sentence",
+      "category": "lexical",
+      "source": "synthetic",
+      "input": "צריך להוסיף ניקוד כדי שיהיה ברור איך מבטאים את המילה במשפת הזה",
+      "context": "",
+      "baseline": "צריך להוסיף ניקוד כדי שיהיה ברור איך מבטאים את המילה במשפת הזה.",
+      "proposals": [
+        {
+          "reference": "צריך להוסיף ניקוד כדי שיהיה ברור איך מבטאים את המילה במשפט הזה.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "lex-phrase",
+      "category": "lexical",
+      "source": "synthetic",
+      "input": "להזכירך לא ביקשתי לשכתב את המשפט רק לתקן סגיעות",
+      "context": "",
+      "baseline": "להזכירך לא ביקשתי לשכתב את המשפט רק לתקן סגיעות.",
+      "proposals": [
+        {
+          "reference": "להזכירך, לא ביקשתי לשכתב את המשפט, רק לתקן שגיאות.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "lex-station",
+      "category": "lexical",
+      "source": "synthetic",
+      "input": "אני מגיע ברכבת לרציף השני ויוצא דרך היציה המערבית",
+      "context": "",
+      "baseline": "אני מגיע ברכבת לרציף השני ויוצא דרך היציה המערבית.",
+      "proposals": [
+        {
+          "reference": "אני מגיע ברכבת לרציף השני ויוצא דרך היציאה המערבית.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "lex-split",
+      "category": "lexical",
+      "source": "synthetic",
+      "input": "נראה לי שאי אפשרלהתקדם בלי לברר את הפרטים",
+      "context": "",
+      "baseline": "נראה לי שאי אפשרלהתקדם בלי לברר את הפרטים.",
+      "proposals": [
+        {
+          "reference": "נראה לי שאי אפשר להתקדם בלי לברר את הפרטים.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "lex-merge",
+      "category": "lexical",
+      "source": "synthetic",
+      "input": "תעבירי את הקובץ ביום רא שון בבוקר",
+      "context": "",
+      "baseline": "תעבירי את הקובץ ביום רא שון בבוקר.",
+      "proposals": [
+        {
+          "reference": "תעבירי את הקובץ ביום ראשון בבוקר.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "punct-conditions",
+      "category": "punctuation",
+      "source": "synthetic",
+      "input": "אם ההתקנה לא תסתיים היום נבדוק את הלוג מחר בבוקר ואם הכל תקין נתקין את הגרסה",
+      "context": "",
+      "baseline": "אם ההתקנה לא תסתיים היום נבדוק את הלוג מחר בבוקר ואם הכל תקין נתקין את הגרסה.",
+      "proposals": [
+        {
+          "reference": "אם ההתקנה לא תסתיים היום, נבדוק את הלוג מחר בבוקר, ואם הכל תקין, נתקין את הגרסה.",
+          "guarded": "אם ההתקנה לא תסתיים היום, נבדוק את הלוג מחר בבוקר, ואם הכל תקין, נתקין את הגרסה.",
+          "exact": true
+        },
+        {
+          "reference": "אם ההתקנה לא תסתיים היום, נבדוק את הלוג מחר בבוקר. ואם הכל תקין, נתקין את הגרסה.",
+          "guarded": "אם ההתקנה לא תסתיים היום, נבדוק את הלוג מחר בבוקר. ואם הכל תקין, נתקין את הגרסה.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "punct-question-embedded",
+      "category": "punctuation",
+      "source": "synthetic",
+      "input": "אני לא יודע אם זה הצליח את יכולה לבדוק",
+      "context": "",
+      "baseline": "אני לא יודע אם זה הצליח את יכולה לבדוק.",
+      "proposals": [
+        {
+          "reference": "אני לא יודע אם זה הצליח. את יכולה לבדוק?",
+          "guarded": "אני לא יודע אם זה הצליח. את יכולה לבדוק.",
+          "exact": false
+        },
+        {
+          "reference": "אני לא יודע אם זה הצליח, את יכולה לבדוק?",
+          "guarded": "אני לא יודע אם זה הצליח, את יכולה לבדוק.",
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "punct-question-two",
+      "category": "punctuation",
+      "source": "synthetic",
+      "input": "מתי נפגשים ואיפה נוח לך תגידי לי לפני הערב",
+      "context": "",
+      "baseline": "מתי נפגשים ואיפה נוח לך תגידי לי לפני הערב?",
+      "proposals": [
+        {
+          "reference": "מתי נפגשים ואיפה נוח לך? תגידי לי לפני הערב.",
+          "guarded": "מתי נפגשים ואיפה נוח לך? תגידי לי לפני הערב?",
+          "exact": false
+        },
+        {
+          "reference": "מתי נפגשים, ואיפה נוח לך? תגידי לי לפני הערב.",
+          "guarded": "מתי נפגשים, ואיפה נוח לך? תגידי לי לפני הערב?",
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "punct-list",
+      "category": "punctuation",
+      "source": "synthetic",
+      "input": "צריך להביא לחם חלב ביצים וגבינה אבל לא חמאה",
+      "context": "",
+      "baseline": "צריך להביא לחם חלב ביצים וגבינה אבל לא חמאה.",
+      "proposals": [
+        {
+          "reference": "צריך להביא לחם, חלב, ביצים וגבינה, אבל לא חמאה.",
+          "guarded": "צריך להביא לחם, חלב, ביצים וגבינה, אבל לא חמאה.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "punct-address",
+      "category": "punctuation",
+      "source": "synthetic",
+      "input": "דנה אני שולח עכשיו את המסמך אם יש בעיה תגידי לי",
+      "context": "",
+      "baseline": "דנה אני שולח עכשיו את המסמך אם יש בעיה תגידי לי.",
+      "proposals": [
+        {
+          "reference": "דנה, אני שולח עכשיו את המסמך. אם יש בעיה, תגידי לי.",
+          "guarded": "דנה, אני שולח עכשיו את המסמך. אם יש בעיה, תגידי לי.",
+          "exact": true
+        },
+        {
+          "reference": "דנה, אני שולח עכשיו את המסמך, אם יש בעיה, תגידי לי.",
+          "guarded": "דנה, אני שולח עכשיו את המסמך, אם יש בעיה, תגידי לי.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "punct-meaning",
+      "category": "punctuation",
+      "source": "synthetic",
+      "input": "לא תודה אני כבר אסתדר",
+      "context": "הדובר מסרב בנימוס להצעה.",
+      "baseline": "לא תודה אני כבר אסתדר.",
+      "proposals": [
+        {
+          "reference": "לא, תודה. אני כבר אסתדר.",
+          "guarded": "לא, תודה. אני כבר אסתדר.",
+          "exact": true
+        },
+        {
+          "reference": "לא תודה, אני כבר אסתדר.",
+          "guarded": "לא תודה, אני כבר אסתדר.",
+          "exact": true
+        },
+        {
+          "reference": "לא, תודה, אני כבר אסתדר.",
+          "guarded": "לא, תודה, אני כבר אסתדר.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "punct-quote",
+      "category": "punctuation",
+      "source": "synthetic",
+      "input": "היא שאלה למה לא התקשרת ואז אמרה הכל בסדר",
+      "context": "הדובר מוסר דיאלוג של אדם אחר.",
+      "baseline": "היא שאלה למה לא התקשרת ואז אמרה הכל בסדר.",
+      "proposals": [
+        {
+          "reference": "היא שאלה: למה לא התקשרת? ואז אמרה: הכל בסדר.",
+          "guarded": "היא שאלה: למה לא התקשרת? ואז אמרה: הכל בסדר.",
+          "exact": true
+        },
+        {
+          "reference": "היא שאלה: ״למה לא התקשרת?״ ואז אמרה: ״הכל בסדר.״",
+          "guarded": "היא שאלה: ״למה לא התקשרת?״ ואז אמרה: ״הכל בסדר.״.",
+          "exact": false
+        },
+        {
+          "reference": "היא שאלה: \"למה לא התקשרת?\" ואז אמרה: \"הכל בסדר.\"",
+          "guarded": "היא שאלה: \"למה לא התקשרת?\" ואז אמרה: \"הכל בסדר.\".",
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "punct-long",
+      "category": "punctuation",
+      "source": "synthetic",
+      "input": "סיימתי את החלק הראשון אבל לא בדקתי עדיין את החלק השני אני מתכוון לעשות את זה מחר ואם יהיה זמן אשלח גם את הסיכום האם זה מתאים לך",
+      "context": "",
+      "baseline": "סיימתי את החלק הראשון אבל לא בדקתי עדיין את החלק השני אני מתכוון לעשות את זה מחר ואם יהיה זמן אשלח גם את הסיכום האם זה מתאים לך.",
+      "proposals": [
+        {
+          "reference": "סיימתי את החלק הראשון, אבל לא בדקתי עדיין את החלק השני. אני מתכוון לעשות את זה מחר, ואם יהיה זמן, אשלח גם את הסיכום. האם זה מתאים לך?",
+          "guarded": "סיימתי את החלק הראשון, אבל לא בדקתי עדיין את החלק השני. אני מתכוון לעשות את זה מחר, ואם יהיה זמן, אשלח גם את הסיכום. האם זה מתאים לך.",
+          "exact": false
+        },
+        {
+          "reference": "סיימתי את החלק הראשון, אבל לא בדקתי עדיין את החלק השני. אני מתכוון לעשות את זה מחר, ואם יהיה זמן אשלח גם את הסיכום. האם זה מתאים לך?",
+          "guarded": "סיימתי את החלק הראשון, אבל לא בדקתי עדיין את החלק השני. אני מתכוון לעשות את זה מחר, ואם יהיה זמן אשלח גם את הסיכום. האם זה מתאים לך.",
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "repair-place",
+      "category": "self-correction",
+      "source": "synthetic",
+      "input": "ניפגש ליד התחנה המרכזית סליחה ליד תחנת הרכבת בערב",
+      "context": "",
+      "baseline": "ניפגש ליד התחנה המרכזית סליחה ליד תחנת הרכבת בערב.",
+      "proposals": [
+        {
+          "reference": "ניפגש ליד תחנת הרכבת בערב.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "repair-number",
+      "category": "self-correction",
+      "source": "synthetic",
+      "input": "תזמיני שלוש סליחה ארבע כוסות קפה",
+      "context": "",
+      "baseline": "תזמיני שלוש סליחה ארבע כוסות קפה.",
+      "proposals": [
+        {
+          "reference": "תזמיני ארבע כוסות קפה.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "repair-name",
+      "category": "self-correction",
+      "source": "synthetic",
+      "input": "תשלחי את הקובץ לאורן בעצם לא לרון",
+      "context": "",
+      "baseline": "תשלחי את הקובץ לאורן בעצם לא לרון.",
+      "proposals": [
+        {
+          "reference": "תשלחי את הקובץ לרון.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "repair-date",
+      "category": "self-correction",
+      "source": "synthetic",
+      "input": "האירוע יתקיים ב 12 בינואר לא רגע ב 14 בינואר",
+      "context": "",
+      "baseline": "האירוע יתקיים ב 12 בינואר לא רגע ב 14 בינואר.",
+      "proposals": [
+        {
+          "reference": "האירוע יתקיים ב-14 בינואר.",
+          "guarded": null,
+          "exact": false
+        },
+        {
+          "reference": "האירוע יתקיים ב 14 בינואר.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "repair-end",
+      "category": "self-correction",
+      "source": "synthetic",
+      "input": "אני אהיה שם בבוקר בעצם בצהריים",
+      "context": "הדובר משנה את השעה.",
+      "baseline": "אני אהיה שם בבוקר בעצם בצהריים.",
+      "proposals": [
+        {
+          "reference": "אני אהיה שם בצהריים.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "repair-color",
+      "category": "self-correction",
+      "source": "synthetic",
+      "input": "תבחרי את המסגרת הכחולה סליחה הירוקה אם היא קיימת",
+      "context": "",
+      "baseline": "תבחרי את המסגרת הכחולה סליחה הירוקה אם היא קיימת.",
+      "proposals": [
+        {
+          "reference": "תבחרי את המסגרת הירוקה אם היא קיימת.",
+          "guarded": null,
+          "exact": false
+        },
+        {
+          "reference": "תבחרי את המסגרת הירוקה, אם היא קיימת.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "repair-negative",
+      "category": "self-correction",
+      "source": "synthetic",
+      "input": "אני רוצה למחוק את הטיוטה לא בעצם אני לא רוצה למחוק אותה",
+      "context": "",
+      "baseline": "אני רוצה למחוק את הטיוטה לא בעצם אני לא רוצה למחוק אותה.",
+      "proposals": [
+        {
+          "reference": "אני לא רוצה למחוק את הטיוטה.",
+          "guarded": null,
+          "exact": false
+        },
+        {
+          "reference": "אני לא רוצה למחוק אותה.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "repair-quote",
+      "category": "preserve",
+      "source": "synthetic",
+      "input": "הוא אמר: תגיע ביום שני, לא סליחה, ביום שלישי. זה ציטוט מדויק.",
+      "context": "יש לשמור על נוסח הציטוט.",
+      "baseline": "הוא אמר: תגיע ביום שני, לא סליחה, ביום שלישי. זה ציטוט מדויק.",
+      "proposals": [
+        {
+          "reference": "הוא אמר: תגיע ביום שני, לא סליחה, ביום שלישי. זה ציטוט מדויק.",
+          "guarded": "הוא אמר: תגיע ביום שני, לא סליחה, ביום שלישי. זה ציטוט מדויק.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": true,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "repair-contrast",
+      "category": "preserve",
+      "source": "synthetic",
+      "input": "אני לא רוצה לשנות את המועד אלא רק את המקום.",
+      "context": "הדובר מבחין בין מועד למקום.",
+      "baseline": "אני לא רוצה לשנות את המועד אלא רק את המקום.",
+      "proposals": [
+        {
+          "reference": "אני לא רוצה לשנות את המועד אלא רק את המקום.",
+          "guarded": "אני לא רוצה לשנות את המועד אלא רק את המקום.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": true,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "keep-emphasis",
+      "category": "preserve",
+      "source": "synthetic",
+      "input": "זה מאוד מאוד חשוב, אל תוותרי על הבדיקה.",
+      "context": "הדובר מדגיש בכוונה.",
+      "baseline": "זה מאוד מאוד חשוב, אל תוותרי על הבדיקה.",
+      "proposals": [
+        {
+          "reference": "זה מאוד מאוד חשוב, אל תוותרי על הבדיקה.",
+          "guarded": "זה מאוד מאוד חשוב, אל תוותרי על הבדיקה.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": true,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "keep-repeat",
+      "category": "preserve",
+      "source": "synthetic",
+      "input": "לא, לא, זה לא מה שביקשתי.",
+      "context": "הדובר מתנגד במפורש.",
+      "baseline": "לא, לא, זה לא מה שביקשתי.",
+      "proposals": [
+        {
+          "reference": "לא, לא, זה לא מה שביקשתי.",
+          "guarded": "לא, לא, זה לא מה שביקשתי.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": true,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "repeat-start",
+      "category": "disfluency",
+      "source": "synthetic",
+      "input": "אני אני אני אשלח לך את הגרסה כשאסיים",
+      "context": "התמלול הכפיל את תחילת המשפט.",
+      "baseline": "אני אני אני אשלח לך את הגרסה כשאסיים.",
+      "proposals": [
+        {
+          "reference": "אני אשלח לך את הגרסה כשאסיים.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "repeat-middle",
+      "category": "disfluency",
+      "source": "synthetic",
+      "input": "אין לי בעיה עם עם הזמן שיידרש",
+      "context": "חזרה מקרית על מילת יחס.",
+      "baseline": "אין לי בעיה עם עם הזמן שיידרש.",
+      "proposals": [
+        {
+          "reference": "אין לי בעיה עם הזמן שיידרש.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "repeat-phrase",
+      "category": "disfluency",
+      "source": "synthetic",
+      "input": "אני חושב שצריך אני חושב שצריך לבדוק שוב את הקובץ",
+      "context": "התחלה מחדש של אותו משפט.",
+      "baseline": "אני חושב שצריך אני חושב שצריך לבדוק שוב את הקובץ.",
+      "proposals": [
+        {
+          "reference": "אני חושב שצריך לבדוק שוב את הקובץ.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "repeat-filler",
+      "category": "disfluency",
+      "source": "synthetic",
+      "input": "אני אממ רוצה אה לשלוח את ההודעה הזאת עכשיו",
+      "context": "מילות היסוס לא נושאות מידע.",
+      "baseline": "אני אממ רוצה אה לשלוח את ההודעה הזאת עכשיו.",
+      "proposals": [
+        {
+          "reference": "אני רוצה לשלוח את ההודעה הזאת עכשיו.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "repeat-pair",
+      "category": "disfluency",
+      "source": "synthetic",
+      "input": "אפשר אפשר לפתוח את הקובץ הזה במכשיר אחר",
+      "context": "חזרה מקרית, שאלה.",
+      "baseline": "אפשר אפשר לפתוח את הקובץ הזה במכשיר אחר.",
+      "proposals": [
+        {
+          "reference": "אפשר לפתוח את הקובץ הזה במכשיר אחר?",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "repeat-three",
+      "category": "disfluency",
+      "source": "synthetic",
+      "input": "תשמרי את את הגרסה הקודמת עד שנסיים את הבדיקה",
+      "context": "הכפלה מקרית.",
+      "baseline": "תשמרי את את הגרסה הקודמת עד שנסיים את הבדיקה.",
+      "proposals": [
+        {
+          "reference": "תשמרי את הגרסה הקודמת עד שנסיים את הבדיקה.",
+          "guarded": null,
+          "exact": false
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": false
+    },
+    {
+      "id": "keep-numbers",
+      "category": "preserve",
+      "source": "synthetic",
+      "input": "הגרסה היא 0.4.0 והקובץ שוקל 1282439264 בתים.",
+      "context": "בדיקת מפרט.",
+      "baseline": "הגרסה היא 0.4.0 והקובץ שוקל 1282439264 בתים.",
+      "proposals": [
+        {
+          "reference": "הגרסה היא 0.4.0 והקובץ שוקל 1282439264 בתים.",
+          "guarded": "הגרסה היא 0.4.0 והקובץ שוקל 1282439264 בתים.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": true,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "keep-negative-value",
+      "category": "preserve",
+      "source": "synthetic",
+      "input": "הערך הוא -12.5, לא 12.5.",
+      "context": "בדיקת ערך מספרי.",
+      "baseline": "הערך הוא -12.5, לא 12.5.",
+      "proposals": [
+        {
+          "reference": "הערך הוא -12.5, לא 12.5.",
+          "guarded": "הערך הוא -12.5, לא 12.5.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": true,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "keep-names",
+      "category": "preserve",
+      "source": "synthetic",
+      "input": "שלחי הודעה לגל ולגיל, אבל לא לגילי.",
+      "context": "שלושה אנשים שונים.",
+      "baseline": "שלחי הודעה לגל ולגיל, אבל לא לגילי.",
+      "proposals": [
+        {
+          "reference": "שלחי הודעה לגל ולגיל, אבל לא לגילי.",
+          "guarded": "שלחי הודעה לגל ולגיל, אבל לא לגילי.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": true,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "keep-latin",
+      "category": "preserve",
+      "source": "synthetic",
+      "input": "תבדקי את AndroidManifest.xml ואת build.gradle לפני ה-commit.",
+      "context": "פיתוח תוכנה.",
+      "baseline": "תבדקי את AndroidManifest.xml ואת build.gradle לפני ה-commit.",
+      "proposals": [
+        {
+          "reference": "תבדקי את AndroidManifest.xml ואת build.gradle לפני ה-commit.",
+          "guarded": "תבדקי את AndroidManifest.xml ואת build.gradle לפני ה-commit.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": true,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "mixed-long",
+      "category": "mixed",
+      "source": "synthetic",
+      "input": "פתחי את GitHub תריצי את ה CI ואז תעלי את ה APK רק אם כל הבדיקות עברו",
+      "context": "",
+      "baseline": "פתחי את GitHub תריצי את ה CI ואז תעלי את ה APK רק אם כל הבדיקות עברו.",
+      "proposals": [
+        {
+          "reference": "פתחי את GitHub, תריצי את ה-CI, ואז תעלי את ה-APK רק אם כל הבדיקות עברו.",
+          "guarded": "פתחי את GitHub, תריצי את ה-CI, ואז תעלי את ה-APK רק אם כל הבדיקות עברו.",
+          "exact": true
+        },
+        {
+          "reference": "פתחי את GitHub, תריצי את ה CI, ואז תעלי את ה APK רק אם כל הבדיקות עברו.",
+          "guarded": "פתחי את GitHub, תריצי את ה CI, ואז תעלי את ה APK רק אם כל הבדיקות עברו.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "mixed-question",
+      "category": "mixed",
+      "source": "synthetic",
+      "input": "האם ה API עובד גם במצב offline או רק כשיש Wi-Fi",
+      "context": "",
+      "baseline": "האם ה API עובד גם במצב offline או רק כשיש Wi-Fi?",
+      "proposals": [
+        {
+          "reference": "האם ה-API עובד גם במצב offline או רק כשיש Wi-Fi?",
+          "guarded": "האם ה-API עובד גם במצב offline או רק כשיש Wi-Fi?",
+          "exact": true
+        },
+        {
+          "reference": "האם ה API עובד גם במצב offline או רק כשיש Wi-Fi?",
+          "guarded": "האם ה API עובד גם במצב offline או רק כשיש Wi-Fi?",
+          "exact": true
+        }
+      ],
+      "baseline_exact": true,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "mixed-term",
+      "category": "mixed",
+      "source": "synthetic",
+      "input": "במכשירי דגל כדאי להפעיל את המודל מקומית אבל במכשירים חלשים אולי צריך fallback",
+      "context": "",
+      "baseline": "במכשירי דגל כדאי להפעיל את המודל מקומית אבל במכשירים חלשים אולי צריך fallback.",
+      "proposals": [
+        {
+          "reference": "במכשירי דגל כדאי להפעיל את המודל מקומית, אבל במכשירים חלשים אולי צריך fallback.",
+          "guarded": "במכשירי דגל כדאי להפעיל את המודל מקומית, אבל במכשירים חלשים אולי צריך fallback.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "mixed-identifier",
+      "category": "mixed",
+      "source": "synthetic",
+      "input": "אני רואה שגיאת timeout אבל אין error בקובץ log",
+      "context": "",
+      "baseline": "אני רואה שגיאת timeout אבל אין error בקובץ log.",
+      "proposals": [
+        {
+          "reference": "אני רואה שגיאת timeout, אבל אין error בקובץ log.",
+          "guarded": "אני רואה שגיאת timeout, אבל אין error בקובץ log.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "mixed-english",
+      "category": "mixed",
+      "source": "synthetic",
+      "input": "i checked the file it is not the final version please wait",
+      "context": "",
+      "baseline": "i checked the file it is not the final version please wait.",
+      "proposals": [
+        {
+          "reference": "I checked the file. It is not the final version. Please wait.",
+          "guarded": "I checked the file. It is not the final version. Please wait.",
+          "exact": true
+        },
+        {
+          "reference": "I checked the file, it is not the final version. Please wait.",
+          "guarded": "I checked the file, it is not the final version. Please wait.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "niqqud-count",
+      "category": "niqqud",
+      "source": "synthetic",
+      "input": "הילדה ספרה את הכוכבים",
+      "context": "היא מנתה אותם. המשתמש מבקש ניקוד על המילה ספרה.",
+      "baseline": "הילדה ספרה את הכוכבים.",
+      "proposals": [
+        {
+          "reference": "הילדה סָפְרָה את הכוכבים.",
+          "guarded": "הילדה סָפְרָה את הכוכבים.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "niqqud-book",
+      "category": "niqqud",
+      "source": "synthetic",
+      "input": "זה ספר חדש",
+      "context": "הכוונה לספר קריאה. המשתמש מבקש ניקוד על המילה ספר.",
+      "baseline": "זה ספר חדש.",
+      "proposals": [
+        {
+          "reference": "זה סֵפֶר חדש.",
+          "guarded": "זה סֵפֶר חדש.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "niqqud-barber",
+      "category": "niqqud",
+      "source": "synthetic",
+      "input": "הספר סגר את המספרה",
+      "context": "הכוונה לבעל מקצוע. המשתמש מבקש ניקוד על המילה הספר.",
+      "baseline": "הספר סגר את המספרה.",
+      "proposals": [
+        {
+          "reference": "הַסַּפָּר סגר את המספרה.",
+          "guarded": "הַסַּפָּר סגר את המספרה.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "niqqud-milk",
+      "category": "niqqud",
+      "source": "synthetic",
+      "input": "החלב במקרר",
+      "context": "הכוונה למשקה חלב. המשתמש מבקש ניקוד על המילה החלב.",
+      "baseline": "החלב במקרר.",
+      "proposals": [
+        {
+          "reference": "הֶחָלָב במקרר.",
+          "guarded": "הֶחָלָב במקרר.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "niqqud-fat",
+      "category": "niqqud",
+      "source": "synthetic",
+      "input": "החלב הוסר לפני הבישול",
+      "context": "הכוונה לשומן מן החי. המשתמש מבקש ניקוד על המילה החלב.",
+      "baseline": "החלב הוסר לפני הבישול.",
+      "proposals": [
+        {
+          "reference": "הַחֵלֶב הוסר לפני הבישול.",
+          "guarded": "הַחֵלֶב הוסר לפני הבישול.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "ambig-not-eat",
+      "category": "punctuation",
+      "source": "synthetic",
+      "input": "לא אל תאכל עכשיו",
+      "context": "הדובר מזהיר אדם שלא לאכול כעת.",
+      "baseline": "לא אל תאכל עכשיו.",
+      "proposals": [
+        {
+          "reference": "לא, אל תאכל עכשיו.",
+          "guarded": "לא, אל תאכל עכשיו.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": false,
+      "reference_passes_guard": true
+    },
+    {
+      "id": "ambig-no-change",
+      "category": "preserve",
+      "source": "synthetic",
+      "input": "הוא אמר שהוא לא מתכוון להגיע מחר.",
+      "context": "הקשר לא מספק הוכחה שהזיהוי שגוי.",
+      "baseline": "הוא אמר שהוא לא מתכוון להגיע מחר.",
+      "proposals": [
+        {
+          "reference": "הוא אמר שהוא לא מתכוון להגיע מחר.",
+          "guarded": "הוא אמר שהוא לא מתכוון להגיע מחר.",
+          "exact": true
+        }
+      ],
+      "baseline_exact": true,
+      "reference_passes_guard": true
+    }
+  ]
+}
