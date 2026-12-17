@@ -19,8 +19,13 @@ public final class MorinInputService extends InputMethodService {
     private static final int PAPER=0xffeef2f1, INK=0xff172d2b, ACCENT=0xff176b65, MUTED=0xff536967;
     private final Handler handler=new Handler(Looper.getMainLooper());
     private PersonalStore store;
+    private AdaptiveMemory memory;
     private LinearLayout root, rows, previewActions;
-    private TextView status, preview, mic;
+    private TextView status, mic, privacy;
+    private EditText preview;
+    private boolean editingPreview=false, privateMode=false;
+    private int previewCursor=0;
+    private String editBase="";
     private boolean hebrew=true, symbols=false, niqqud=false, shift=false;
     private boolean active=false, awaiting=false, localEngine=false, rawMode=false, fallbackTried=false;
     private SpeechRecognizer speech;
@@ -35,7 +40,7 @@ public final class MorinInputService extends InputMethodService {
         Pause(String p,boolean l){prefix=p;longPause=l;}
     }
 
-    @Override public void onCreate(){super.onCreate();store=new PersonalStore(this);}
+    @Override public void onCreate(){super.onCreate();store=PersonalStore.get(this);memory=AdaptiveMemory.get(this);}
     private int dp(float x){return (int)(x*getResources().getDisplayMetrics().density+.5f);}
     private GradientDrawable background(int color,float radius) {
         GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(radius));return d;
@@ -66,12 +71,28 @@ public final class MorinInputService extends InputMethodService {
         mic=button("🎙 הכתבה",ACCENT,this::toggleMic);add(toolbar,mic,2.4f);
         add(toolbar,button("למד",Color.WHITE,this::learnSelected),.95f);
         add(toolbar,button("הקשר",Color.WHITE,this::captureContext),1.1f);
-        add(toolbar,button("↻",Color.WHITE,()->{cancelRecognition(true);clearPreview();setStatus("מוכן");}),.7f);
+        privacy=button("פרטי",Color.WHITE,this::togglePrivate);add(toolbar,privacy,1.05f);
         status=label("Morin Keyboard",12,MUTED);status.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);root.addView(status);
-        preview=label("",16,INK);preview.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);preview.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
-        preview.setBackground(background(Color.WHITE,8));preview.setMaxLines(3);preview.setVisibility(View.GONE);root.addView(preview,new LinearLayout.LayoutParams(-1,-2));
+        preview=new EditText(this);preview.setTextSize(16);preview.setTextColor(INK);
+        preview.setPadding(dp(8),dp(4),dp(8),dp(4));preview.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
+        preview.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+        preview.setInputType(InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_MULTI_LINE|InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        preview.setShowSoftInputOnFocus(false);preview.setFocusable(false);preview.setCursorVisible(false);
+        preview.setBackground(background(Color.WHITE,8));preview.setMaxLines(4);preview.setVisibility(View.GONE);root.addView(preview,new LinearLayout.LayoutParams(-1,-2));
+        preview.setOnTouchListener((v,event)->{
+            if(!editingPreview)return false;
+            if(event.getAction()==MotionEvent.ACTION_UP){
+                previewCursor=Math.max(0,Math.min(preview.length(),preview.getOffsetForPosition(event.getX(),event.getY())));
+                preview.setSelection(previewCursor);return true;
+            }
+            return true;
+        });
         previewActions=row(root,37);
-        add(previewActions,button("מקור / תיקון",Color.WHITE,()->{rawMode=!rawMode;refreshPreview("");}),1.25f);
+        add(previewActions,button("מקור / תיקון",Color.WHITE,()->{
+            if(editingPreview){setStatus("כדי לשמור את העריכה לחץ הכנס; ביטול משליך את הטיוטה");return;}
+            rawMode=!rawMode;refreshPreview("");
+        }),1.25f);
+        add(previewActions,button("ערוך",Color.WHITE,this::beginPreviewEdit),.85f);
         add(previewActions,button("הכנס טקסט",ACCENT,this::insertPreview),1.6f);
         add(previewActions,button("בטל",Color.WHITE,()->{cancelRecognition(true);clearPreview();setStatus("בוטל");}),.8f);
         previewActions.setVisibility(View.GONE);
@@ -113,11 +134,24 @@ public final class MorinInputService extends InputMethodService {
                  variation==InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD))||
                (cls==InputType.TYPE_CLASS_NUMBER&&variation==InputType.TYPE_NUMBER_VARIATION_PASSWORD);
     }
-    private boolean personalAllowed(){return !sensitive()&&(editor.imeOptions&EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING)==0;}
+    private boolean personalAllowed(){
+        if(privateMode||sensitive()||(editor.imeOptions&EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING)!=0)return false;
+        int type=editor.inputType;
+        if((type&InputType.TYPE_MASK_CLASS)!=InputType.TYPE_CLASS_TEXT)return false;
+        int variant=type&InputType.TYPE_MASK_VARIATION;
+        return variant!=InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS&&variant!=InputType.TYPE_TEXT_VARIATION_WEB_EMAIL_ADDRESS
+            &&variant!=InputType.TYPE_TEXT_VARIATION_URI&&variant!=InputType.TYPE_TEXT_VARIATION_POSTAL_ADDRESS
+            &&variant!=InputType.TYPE_TEXT_VARIATION_FILTER;
+    }
+    private void togglePrivate(){
+        cancelRecognition(true);clearPreview();sharedContext="";lastInserted="";lastInsertedScope="";
+        privateMode=!privateMode;setStatus(privateMode?"מצב פרטי — אין למידה, הקשר או ענן":"מצב פרטי כבוי");updateControls();
+    }
     private String currentScope(){return editor==null||editor.packageName==null?"":editor.packageName;}
     private void setStatus(String s){if(status!=null)status.setText(s);}
     private void updateControls(){
         if(mic!=null){mic.setText(active||awaiting?"■ עצור":"🎙 הכתבה");mic.setAlpha(sensitive()?.45f:1f);}
+        if(privacy!=null){privacy.setText(privateMode?"פרטי ✓":"פרטי");privacy.setBackground(background(privateMode?0xffbfe5dc:Color.WHITE,8));}
         if(previewActions!=null)previewActions.setVisibility(!raw.isEmpty()&&!active&&!awaiting?View.VISIBLE:View.GONE);
     }
     private void switchLanguage(){hebrew=!hebrew;symbols=false;niqqud=false;shift=false;buildKeys();}
@@ -158,11 +192,18 @@ public final class MorinInputService extends InputMethodService {
     }
     private String[] english(String s){if(shift)s=s.toUpperCase(Locale.US);return s.split("");}
     private void commitKey(String s){
+        if(editingPreview){editPreview(s);if(shift&&!hebrew&&!symbols){shift=false;buildKeys();}return;}
         if(active||awaiting){cancelRecognition(true);clearPreview();}
         InputConnection ic=getCurrentInputConnection();if(ic!=null)ic.commitText(s,1);
         if(shift&&!hebrew&&!symbols){shift=false;buildKeys();}
     }
     private void backspace(){
+        if(editingPreview){
+            if(previewCursor>0){
+                int start=Character.offsetByCodePoints(preview.getText(),previewCursor,-1);
+                preview.getText().delete(start,previewCursor);previewCursor=start;preview.setSelection(previewCursor);
+            }return;
+        }
         if(active||awaiting){cancelRecognition(true);clearPreview();}
         InputConnection ic=getCurrentInputConnection();if(ic==null)return;
         // Only discard the selection on a direct user key press.
@@ -172,6 +213,7 @@ public final class MorinInputService extends InputMethodService {
         else ic.deleteSurroundingText(1,0);
     }
     private void enter(){
+        if(editingPreview){editPreview("\n");return;}
         if(active||awaiting){cancelRecognition(true);clearPreview();}
         InputConnection ic=getCurrentInputConnection();if(ic==null)return;
         int action=editor==null?EditorInfo.IME_ACTION_NONE:editor.imeOptions&EditorInfo.IME_MASK_ACTION;
@@ -180,6 +222,16 @@ public final class MorinInputService extends InputMethodService {
         else ic.commitText("\n",1);
     }
 
+    private void beginPreviewEdit(){
+        if(active||awaiting||preview==null||raw.isEmpty()||editingPreview)return;
+        editBase=preview.getText().toString();editingPreview=true;
+        previewCursor=preview.length();preview.setCursorVisible(true);preview.setSelection(previewCursor);
+        setStatus("עריכה: גע בטקסט להזזת הסמן, תקן במקלדת ולחץ הכנס");
+    }
+    private void editPreview(String text){
+        if(preview.length()+text.length()>4000)return;
+        preview.getText().insert(previewCursor,text);previewCursor+=text.length();preview.setSelection(previewCursor);
+    }
     private void captureContext(){
         if(!personalAllowed()||active||awaiting){setStatus("הקשר אינו זמין בשדה זה או בזמן הקלטה");return;}
         android.content.ClipboardManager clipboard=(android.content.ClipboardManager)getSystemService(CLIPBOARD_SERVICE);
@@ -195,6 +247,7 @@ public final class MorinInputService extends InputMethodService {
 
     private void toggleMic(){
         if(active||awaiting){stopAndFinalize();return;}
+        if(editingPreview){setStatus("הכנס או בטל את העריכה לפני הכתבה נוספת");return;}
         if(sensitive()){setStatus("הכתבה אינה זמינה בשדות סיסמה או בשדות מוגנים");return;}
         if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){setStatus("יש לאשר מיקרופון בהגדרות Morin");openSettings();return;}
         clearPreview();appScope=currentScope();fallbackTried=false;
@@ -211,7 +264,7 @@ public final class MorinInputService extends InputMethodService {
     }
     private void startRecognizer(boolean forceSystem){
         if(!active||sensitive()||!currentScope().equals(appScope)){cancelRecognition(true);return;}
-        boolean allowSystem=store.prefs.getBoolean("system_speech",false);
+        boolean allowSystem=!privateMode&&store.prefs.getBoolean("system_speech",false);
         try {
             destroyRecognizer();
             localEngine=!forceSystem&&Build.VERSION.SDK_INT>=31&&SpeechRecognizer.isOnDeviceRecognitionAvailable(this);
@@ -253,7 +306,13 @@ public final class MorinInputService extends InputMethodService {
                 @Override public void onResults(Bundle data){
                     if(!valid())return;
                     String text=best(data);
-                    if(!text.isEmpty())appendFinal(original(data,text),text);
+                    if(!text.isEmpty()){
+                        String preferred=text;
+                        ArrayList<String> options=data.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
+                        if(personalAllowed()&&options!=null&&!options.isEmpty())
+                            preferred=memory.choose(appScope,options,data.getFloatArray(SpeechRecognizer.CONFIDENCE_SCORES));
+                        appendFinal(original(data,text),preferred);
+                    }
                     awaiting=false;destroyRecognizer();recognitionGeneration++;
                     refreshPreview("");
                     if(active&&!text.isEmpty()&&SystemClock.elapsedRealtime()-sessionStarted<90000&&raw.length()<3600){
@@ -312,10 +371,15 @@ public final class MorinInputService extends InputMethodService {
     private String corrected(String partial){
         String source=join(formatted,partial,false);
         List<CorrectionEngine.Rule> rules=personalAllowed()?store.rules(appScope):Collections.emptyList();
-        return CorrectionEngine.correct(source,appScope,context,rules,store.prefs.getBoolean("punctuation",true),store.prefs.getBoolean("name_niqqud",false)).text;
+        boolean punctuation=store.prefs.getBoolean("punctuation",true),niqqud=store.prefs.getBoolean("name_niqqud",false);
+        String corrected=CorrectionEngine.correct(source,personalAllowed()?appScope:"",personalAllowed()?context:"",rules,punctuation,niqqud).text;
+        // Respect explicit dictionary rules over all automatically learned preferences.
+        if(personalAllowed()&&(rules.isEmpty()||corrected.equals(CorrectionEngine.correct(source,appScope,context,Collections.emptyList(),punctuation,niqqud).text)))
+            corrected=memory.correct(appScope,corrected);
+        return corrected;
     }
     private void refreshPreview(String partial){
-        if(preview==null)return;String text=rawMode?join(raw,partial,false):corrected(partial);
+        if(preview==null||editingPreview)return;String text=rawMode?join(raw,partial,false):corrected(partial);
         preview.setText(text);preview.setVisibility(text.isEmpty()?View.GONE:View.VISIBLE);updateControls();
     }
     private void stopAndFinalize(){
@@ -338,11 +402,11 @@ public final class MorinInputService extends InputMethodService {
         if(discard){raw="";formatted="";lastPartial="";context="";appScope="";pauses.clear();}
         updateControls();
     }
-    private void clearPreview(){raw="";formatted="";lastPartial="";context="";appScope="";rawMode=false;pauses.clear();
-        if(preview!=null){preview.setText("");preview.setVisibility(View.GONE);}updateControls();}
+    private void clearPreview(){raw="";formatted="";lastPartial="";context="";appScope="";rawMode=false;pauses.clear();editingPreview=false;editBase="";previewCursor=0;
+        if(preview!=null){preview.setCursorVisible(false);preview.setText("");preview.setVisibility(View.GONE);}updateControls();}
     private void insertPreview(){
         if(sensitive()||active||awaiting||raw.isEmpty()||!currentScope().equals(appScope))return;
-        String t=rawMode?raw:corrected("");
+        String t=editingPreview?preview.getText().toString():(rawMode?raw:corrected(""));
         InputConnection ic=getCurrentInputConnection();if(ic==null||t.isEmpty())return;
         String prefix="";
         // Avoid reading the field if local contextual access is disabled.
@@ -351,7 +415,10 @@ public final class MorinInputService extends InputMethodService {
             if(prev!=null&&prev.length()>0&&!Character.isWhitespace(prev.charAt(0))&&!t.matches("^[,.;:!?].*"))prefix=" ";
         }
         if(ic.commitText(prefix+t,1)){
-            lastInserted=personalAllowed()?t:"";lastInsertedScope=currentScope();clearPreview();setStatus("הוכנס. לתיקון נלמד: ערוך, סמן את המשפט ולחץ למד.");
+            boolean canLearn=personalAllowed();
+            if(canLearn)memory.observe(appScope,t,editBase,editingPreview&&!t.equals(editBase));
+            lastInserted=canLearn?t:"";lastInsertedScope=currentScope();clearPreview();
+            setStatus(canLearn&&store.prefs.getBoolean("adaptive_learning",false)?"הוכנס; הלמידה המקומית מעבדת את ההכתבה המאושרת":"הוכנס. אפשר ללמד תיקון ידני בלחיצה על למד.");
         }else setStatus("לא ניתן להכניס לשדה");
     }
     private void learnSelected(){
@@ -364,6 +431,7 @@ public final class MorinInputService extends InputMethodService {
         CorrectionEngine.Rule r=CorrectionEngine.inferSingleEdit(lastInserted,sel.toString());
         if(r==null){setStatus("לא זוהה תיקון בודד וקצר. אפשר ללמד ידנית בהגדרות.");return;}
         if(store.learn(currentScope(),r.from,r.to)){
+            memory.observe(currentScope(),sel.toString(),lastInserted,true);
             setStatus("נלמד באפליקציה הזאת: "+r.from+" ← "+r.to);lastInserted=sel.toString();
         }else setStatus("התיקון לא נשמר");
     }

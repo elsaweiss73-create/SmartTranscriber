@@ -12,7 +12,8 @@ import android.widget.*;
 
 public final class SetupActivity extends Activity {
     private PersonalStore store;
-    private TextView count;
+    private AdaptiveMemory memory;
+    private TextView count, memoryCount;
     private int dp(float x){return (int)(x*getResources().getDisplayMetrics().density+.5f);}
     private TextView text(String t,int size){TextView v=new TextView(this);v.setText(t);v.setTextSize(size);v.setPadding(0,dp(6),0,dp(6));return v;}
     private Button button(String t,Runnable run){Button b=new Button(this);b.setText(t);b.setAllCaps(false);b.setOnClickListener(v->run.run());return b;}
@@ -21,7 +22,7 @@ public final class SetupActivity extends Activity {
         s.setOnCheckedChangeListener((v,b)->store.prefs.edit().putBoolean(key,b).apply());root.addView(s);
     }
     @Override public void onCreate(Bundle state){
-        super.onCreate(state);store=new PersonalStore(this);
+        super.onCreate(state);store=PersonalStore.get(this);memory=AdaptiveMemory.get(this);
         ScrollView scroll=new ScrollView(this);LinearLayout root=new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);root.setPadding(dp(22),dp(22),dp(22),dp(22));
         root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);scroll.addView(root);setContentView(scroll);
@@ -40,6 +41,16 @@ public final class SetupActivity extends Activity {
         toggle(root,"השתמש בטקסט של שדה העריכה הנוכחי לתיקון מקומי","field_context",true);
         toggle(root,"פיסוק חכם והפסקות","punctuation",true);
         toggle(root,"ניקוד השם מורין","name_niqqud",false);
+        root.addView(text("למידה אוטומטית וזיכרון מקומי",21));
+        root.addView(text("בהפעלת הלמידה, רק הכתבות שאישרת והכנסת לשדה משמשות ללימוד זוגות ושלשות מילים ותיקונים בהקשר. אין שמירת שיחות שלמות, הקשות ברקע או אודיו. הנתונים מוצפנים במכשיר, נפרדים בין אפליקציות, ואינם מועברים לשרת. אפשר להשבית ולמחוק בכל עת.",14));
+        toggle(root,"אפשר למידה אוטומטית מהכתבות מאושרות","adaptive_learning",false);
+        memoryCount=text("",14);root.addView(memoryCount);refreshMemory();
+        root.addView(button("רענן מצב זיכרון",this::refreshMemory));
+        root.addView(button("מחק זיכרון למידה אוטומטית",()->new AlertDialog.Builder(this)
+            .setMessage("למחוק את דפוסי השפה והתיקונים האוטומטיים? המילון הידני לא יימחק.")
+            .setNegativeButton("ביטול",null).setPositiveButton("מחק",(d,w)->{
+                memory.clear(()->runOnUiThread(this::refreshMemory));refreshMemory();
+            }).show()));
         root.addView(text("מילון אישי",21));
         count=text("",14);root.addView(count);refreshCount();
         EditText wrong=new EditText(this);wrong.setHint("כפי שתומלל");root.addView(wrong);
@@ -53,9 +64,10 @@ public final class SetupActivity extends Activity {
         root.addView(button("מחק את כל התיקונים האישיים",()->new AlertDialog.Builder(this)
                 .setMessage("למחוק את כל התיקונים שנלמדו?").setNegativeButton("ביטול",null)
                 .setPositiveButton("מחק",(d,w)->{store.clear();refreshCount();}).show()));
-        root.addView(text("במקלדת: הכתבה → בדיקת המקור או התיקון → הכנסה לשדה. לתיקון אישי, תקן את הטקסט, סמן את כל המשפט המתוקן ולחץ למד.",14));
-        root.addView(text("גרסת ניסוי 0.1.0 • עברית ואנגלית",13));
+        root.addView(text("במקלדת: הכתבה → בדוק מקור או תיקון → ערוך לפי הצורך באמצעות מקשי המקלדת → הכנס. כשהלמידה פעילה, תיקונים בעריכה לפני ההכנסה נלמדים אוטומטית. לתיקון לאחר הכנסה, סמן את המשפט המתוקן ולחץ למד. כפתור פרטי משבית למידה, הקשר ומנוע דיבור בענן.",14));
+        root.addView(text("גרסת ניסוי 0.2.0 • עברית ואנגלית",13));
     }
-    @Override protected void onResume(){super.onResume();if(count!=null)refreshCount();}
+    @Override protected void onResume(){super.onResume();if(count!=null)refreshCount();refreshMemory();}
+    private void refreshMemory(){if(memoryCount!=null)memoryCount.setText(memory.status());}
     private void refreshCount(){int n=store.count();count.setText(n<0?"המילון המוצפן אינו זמין":n+" תיקונים אישיים נשמרו");}
 }

@@ -26,17 +26,18 @@ jobs:
       - name: Run local correction tests
         run: |
           mkdir -p /tmp/morin-tests
-          javac --release 17 -d /tmp/morin-tests android/app/src/main/java/il/morin/keyboard/CorrectionEngine.java android/tests/CorrectionEngineTest.java
+          javac --release 17 -d /tmp/morin-tests android/app/src/main/java/il/morin/keyboard/CorrectionEngine.java android/app/src/main/java/il/morin/keyboard/AdaptiveModel.java android/tests/CorrectionEngineTest.java android/tests/AdaptiveModelTest.java
           java -cp /tmp/morin-tests il.morin.keyboard.CorrectionEngineTest
+          java -cp /tmp/morin-tests il.morin.keyboard.AdaptiveModelTest
       - name: Build Android
         run: gradle -p android :app:assembleRelease :app:assembleDebug
       - name: Stage APKs and signing tools
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/release/app-release-unsigned.apk dist/Morin-Keyboard-0.1.0-release-unsigned.apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Morin-Keyboard-0.1.0-test.apk
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk dist/Morin-Keyboard-0.2.0-release-unsigned.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Morin-Keyboard-0.2.0-test.apk
           cp "$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" dist/apksigner.jar
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose dist/Morin-Keyboard-0.1.0-test.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose dist/Morin-Keyboard-0.2.0-test.apk
           sha256sum dist/*.apk > dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:

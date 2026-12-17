@@ -14,8 +14,10 @@ import java.nio.charset.StandardCharsets;
 /** Explicit dictionary rules only, encrypted using an Android Keystore device key. */
 final class PersonalStore {
     private static final String KEY_ALIAS="morin_keyboard_dictionary_v1";
+    private static PersonalStore instance;
+    static synchronized PersonalStore get(Context c){if(instance==null)instance=new PersonalStore(c.getApplicationContext());return instance;}
     final android.content.SharedPreferences prefs;
-    PersonalStore(Context c){prefs=c.getSharedPreferences("morin_keyboard",Context.MODE_PRIVATE);}
+    private PersonalStore(Context c){prefs=c.getSharedPreferences("morin_keyboard",Context.MODE_PRIVATE);}
     private SecretKey key() throws Exception {
         KeyStore ks=KeyStore.getInstance("AndroidKeyStore");ks.load(null);
         if(ks.containsAlias(KEY_ALIAS))return (SecretKey)ks.getKey(KEY_ALIAS,null);
@@ -58,7 +60,8 @@ final class PersonalStore {
             for(int i=0;i<old.length();i++){JSONObject r=old.getJSONObject(i);
                 if(!(scope.equals(r.getString("scope"))&&from.equals(r.getString("from"))))next.put(r);
             }
-            if(next.length()>=500)return false;
+            /* Bound by storage rather than the original 500-rule ceiling. */
+            if(next.length()>=10000)return false;
             next.put(new JSONObject().put("scope",scope).put("from",from).put("to",to));write(next);return true;
         }catch(Exception e){return false;}
     }
