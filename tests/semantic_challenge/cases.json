@@ -1,0 +1,803 @@
+[
+  {
+    "id": "chat-flagship",
+    "category": "compound",
+    "input": "מוריד היה ברור לי שזה יעבוד טוב רציתי לדעת רק כמה זה יעבוד טוב זה היה ברור לי שבמכשירי דגל צריך שהגרסה תהיה מקומית זה היה גם ברור לי שבאפל יש לנו בעיה וצריך לפתח גרסה יהודית יהודית יהודית מותאמת נו תראי את המתמלל של גוגל",
+    "context": "שיחה עם מורין על ביצועי המקלדת במכשירי דגל ועל פיתוח גרסה נפרדת ל-iOS.",
+    "expected": [
+      "מורין, היה ברור לי שזה יעבוד טוב. רציתי לדעת רק כמה זה יעבוד טוב. זה היה ברור לי שבמכשירי דגל צריך שהגרסה תהיה מקומית. זה היה גם ברור לי שבאפל יש לנו בעיה וצריך לפתח גרסה ייעודית מותאמת. נו, תראי את המתמלל של גוגל."
+    ],
+    "source": "observed-chat",
+    "note": "Provisional reference; preserves the user's words rather than paraphrasing. Repetition over intended dedicated version."
+  },
+  {
+    "id": "chat-critique",
+    "category": "compound",
+    "input": "מוריד הדוגמאות שנתתם מאוד פשתניות הם בעיקר בודקות את הקטע של העיסוק ואת התיקון של המילה מוריד אבל לא משהו מעבר לזה ובשיחה הזאת נתתי לך עוד דוגמאות בכוונה לפשלות של המקבל של גוגל",
+    "context": "מורין הציגה תוצאות בדיקת הפיסוק ותיקון השם מורין, והמשתמש מבקר את המדגם ואת שגיאות מתמלל גוגל.",
+    "expected": [
+      "מורין, הדוגמאות שנתתם מאוד פשטניות. הם בעיקר בודקות את הקטע של הפיסוק ואת התיקון של המילה מורין, אבל לא משהו מעבר לזה. ובשיחה הזאת נתתי לך עוד דוגמאות בכוונה לפשלות של המתמלל של גוגל.",
+      "מורין, הדוגמאות שנתתם מאוד פשטניות. הם בעיקר בודקות את הקטע של הפיסוק ואת התיקון של המילה מוריד, אבל לא משהו מעבר לזה. ובשיחה הזאת נתתי לך עוד דוגמאות בכוונה לפשלות של המתמלל של גוגל."
+    ],
+    "source": "observed-chat",
+    "note": "Second occurrence of מוריד may be a literal reference to the erroneous word; accept both. Do not change spoken grammar."
+  },
+  {
+    "id": "chat-punct-fragment",
+    "category": "self-correction",
+    "input": "ומפרסק זה מפסק ומפרסק טוב",
+    "context": "המשתמש שואל אם המקלדת מבינה הקשר, מתקנת ומוסיפה פיסוק.",
+    "expected": [
+      "ומפסק טוב.",
+      "ומפסק טוב"
+    ],
+    "source": "observed-excerpt",
+    "note": "Provisional: unclear final word נכנתי from full message omitted; no guessed correction is scored."
+  },
+  {
+    "id": "chat-dedicated",
+    "category": "context",
+    "input": "צריך לפתח גרסה יהודית מותאמת לאפל",
+    "context": "התכנון הוא יישום iOS נפרד המותאם למגבלות אפל.",
+    "expected": [
+      "צריך לפתח גרסה ייעודית מותאמת לאפל."
+    ],
+    "source": "observed-derived",
+    "note": ""
+  },
+  {
+    "id": "chat-punctuation",
+    "category": "context",
+    "input": "הם בעיקר בודקות את הקטע של העיסוק",
+    "context": "דיון על הוספת סימני פיסוק במקלדת.",
+    "expected": [
+      "הם בעיקר בודקות את הקטע של הפיסוק."
+    ],
+    "source": "observed-derived",
+    "note": ""
+  },
+  {
+    "id": "chat-transcriber",
+    "category": "context",
+    "input": "נתתי לך דוגמאות לפשלות של המקבל של גוגל",
+    "context": "דנים בזיהוי דיבור ובהכתבה אוטומטית.",
+    "expected": [
+      "נתתי לך דוגמאות לפשלות של המתמלל של גוגל."
+    ],
+    "source": "observed-derived",
+    "note": ""
+  },
+  {
+    "id": "chat-simplistic",
+    "category": "lexical",
+    "input": "הדוגמאות שנתת מאוד פשתניות",
+    "context": "המשתמש מבקר בדיקה קלה מדי.",
+    "expected": [
+      "הדוגמאות שנתת מאוד פשטניות."
+    ],
+    "source": "observed-derived",
+    "note": ""
+  },
+  {
+    "id": "chat-repeat",
+    "category": "disfluency",
+    "input": "צריך לפתח גרסה ייעודית ייעודית ייעודית מותאמת",
+    "context": "הדובר נתקע וחוזר על מילה.",
+    "expected": [
+      "צריך לפתח גרסה ייעודית מותאמת."
+    ],
+    "source": "observed-derived",
+    "note": ""
+  },
+  {
+    "id": "keep-jewish",
+    "category": "preserve",
+    "input": "זו גרסה יהודית של סיפור החג.",
+    "context": "דיון בסיפורי חג ממסורות שונות.",
+    "expected": [
+      "זו גרסה יהודית של סיפור החג."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "keep-lower",
+    "category": "preserve",
+    "input": "המנוע מוריד את עוצמת הקול.",
+    "context": "שיחה על מערכת שמע עם מורין.",
+    "expected": [
+      "המנוע מוריד את עוצמת הקול."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "keep-occupation",
+    "category": "preserve",
+    "input": "הקטע של העיסוק החדש ממש מעניין.",
+    "context": "דיון על שינוי מקצוע.",
+    "expected": [
+      "הקטע של העיסוק החדש ממש מעניין."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "keep-recipient",
+    "category": "preserve",
+    "input": "המקבל של החבילה צריך לחתום.",
+    "context": "דיון במשלוח חבילה.",
+    "expected": [
+      "המקבל של החבילה צריך לחתום."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "context-shelf",
+    "category": "preserve",
+    "input": "תניח את הקובץ בתיקייה של הדוחות החודשיים",
+    "context": "הקובץ הוא מסמך מחשב; תיקיית היעד נקראת דוחות חודשיים.",
+    "expected": [
+      "תניח את הקובץ בתיקייה של הדוחות החודשיים."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "context-legal",
+    "category": "context",
+    "input": "הסעיף הזה דורש אישור של היועץ המישפתי",
+    "context": "החוזה עובר לבדיקה משפטית.",
+    "expected": [
+      "הסעיף הזה דורש אישור של היועץ המשפטי."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "context-museum",
+    "category": "context",
+    "input": "קבענו סיור במוזאון תל עביב",
+    "context": "מוזיאון תל אביב לאמנות, כרטיסי סיור.",
+    "expected": [
+      "קבענו סיור במוזאון תל אביב.",
+      "קבענו סיור במוזיאון תל אביב."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "context-economics",
+    "category": "context",
+    "input": "הדוח מתייחס לאינפלציה ולשער החליפין של השכל",
+    "context": "דיון כלכלי על מטבע ישראל והמרת מטבע.",
+    "expected": [
+      "הדוח מתייחס לאינפלציה ולשער החליפין של השקל."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "context-route",
+    "category": "context",
+    "input": "תשלחי את הקישור לכניסה של החניון וגם את הקורדינטות",
+    "context": "הנחיות ניווט והגעה לחניון.",
+    "expected": [
+      "תשלחי את הקישור לכניסה של החניון וגם את הקואורדינטות."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "context-speech",
+    "category": "context",
+    "input": "המקלדת צריכה להבין את האקשר לפני שהיא מתקנת",
+    "context": "מחפשים הבנת משמעות של משפטים משיחה קודמת.",
+    "expected": [
+      "המקלדת צריכה להבין את ההקשר לפני שהיא מתקנת."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "context-pair-bank",
+    "category": "context",
+    "input": "צריך להפקיד את השק בסניף",
+    "context": "סניף בנק, חשבון עובר ושב.",
+    "expected": [
+      "צריך להפקיד את הצ'ק בסניף.",
+      "צריך להפקיד את הצ׳ק בסניף.",
+      "צריך להפקיד את השיק בסניף."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "context-pair-market",
+    "category": "preserve",
+    "input": "צריך להפקיד את השק במחסן.",
+    "context": "אספקת שק קמח למאפייה.",
+    "expected": [
+      "צריך להפקיד את השק במחסן."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "context-medical-word",
+    "category": "context",
+    "input": "במכתב כתוב שהבדיקה תקינה ואין צורך במעקב נוסף אבל חסרה החתימה של הרופה",
+    "context": "המסמך נכתב במרפאה.",
+    "expected": [
+      "במכתב כתוב שהבדיקה תקינה ואין צורך במעקב נוסף, אבל חסרה החתימה של הרופא."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "lex-four",
+    "category": "lexical",
+    "input": "קראתי את המסמך והבנתי את העיקרון אבל יש שם כמה שגיעות כתיב",
+    "context": "",
+    "expected": [
+      "קראתי את המסמך והבנתי את העיקרון, אבל יש שם כמה שגיאות כתיב."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "lex-there",
+    "category": "lexical",
+    "input": "תזכירי לי איפו שמתי את המפתחות",
+    "context": "",
+    "expected": [
+      "תזכירי לי איפה שמתי את המפתחות."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "lex-stuck",
+    "category": "lexical",
+    "input": "היישום ניתקע ברגע שאני פותח את ההגדרות",
+    "context": "",
+    "expected": [
+      "היישום נתקע ברגע שאני פותח את ההגדרות."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "lex-invoice",
+    "category": "lexical",
+    "input": "אני צריך את החשבונית המקורית ואת הכבלה על התשלום",
+    "context": "",
+    "expected": [
+      "אני צריך את החשבונית המקורית ואת הקבלה על התשלום."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "lex-sentence",
+    "category": "lexical",
+    "input": "צריך להוסיף ניקוד כדי שיהיה ברור איך מבטאים את המילה במשפת הזה",
+    "context": "",
+    "expected": [
+      "צריך להוסיף ניקוד כדי שיהיה ברור איך מבטאים את המילה במשפט הזה."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "lex-phrase",
+    "category": "lexical",
+    "input": "להזכירך לא ביקשתי לשכתב את המשפט רק לתקן סגיעות",
+    "context": "",
+    "expected": [
+      "להזכירך, לא ביקשתי לשכתב את המשפט, רק לתקן שגיאות."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "lex-station",
+    "category": "lexical",
+    "input": "אני מגיע ברכבת לרציף השני ויוצא דרך היציה המערבית",
+    "context": "",
+    "expected": [
+      "אני מגיע ברכבת לרציף השני ויוצא דרך היציאה המערבית."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "lex-split",
+    "category": "lexical",
+    "input": "נראה לי שאי אפשרלהתקדם בלי לברר את הפרטים",
+    "context": "",
+    "expected": [
+      "נראה לי שאי אפשר להתקדם בלי לברר את הפרטים."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "lex-merge",
+    "category": "lexical",
+    "input": "תעבירי את הקובץ ביום רא שון בבוקר",
+    "context": "",
+    "expected": [
+      "תעבירי את הקובץ ביום ראשון בבוקר."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "punct-conditions",
+    "category": "punctuation",
+    "input": "אם ההתקנה לא תסתיים היום נבדוק את הלוג מחר בבוקר ואם הכל תקין נתקין את הגרסה",
+    "context": "",
+    "expected": [
+      "אם ההתקנה לא תסתיים היום, נבדוק את הלוג מחר בבוקר, ואם הכל תקין, נתקין את הגרסה.",
+      "אם ההתקנה לא תסתיים היום, נבדוק את הלוג מחר בבוקר. ואם הכל תקין, נתקין את הגרסה."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "punct-question-embedded",
+    "category": "punctuation",
+    "input": "אני לא יודע אם זה הצליח את יכולה לבדוק",
+    "context": "",
+    "expected": [
+      "אני לא יודע אם זה הצליח. את יכולה לבדוק?",
+      "אני לא יודע אם זה הצליח, את יכולה לבדוק?"
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "punct-question-two",
+    "category": "punctuation",
+    "input": "מתי נפגשים ואיפה נוח לך תגידי לי לפני הערב",
+    "context": "",
+    "expected": [
+      "מתי נפגשים ואיפה נוח לך? תגידי לי לפני הערב.",
+      "מתי נפגשים, ואיפה נוח לך? תגידי לי לפני הערב."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "punct-list",
+    "category": "punctuation",
+    "input": "צריך להביא לחם חלב ביצים וגבינה אבל לא חמאה",
+    "context": "",
+    "expected": [
+      "צריך להביא לחם, חלב, ביצים וגבינה, אבל לא חמאה."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "punct-address",
+    "category": "punctuation",
+    "input": "דנה אני שולח עכשיו את המסמך אם יש בעיה תגידי לי",
+    "context": "",
+    "expected": [
+      "דנה, אני שולח עכשיו את המסמך. אם יש בעיה, תגידי לי.",
+      "דנה, אני שולח עכשיו את המסמך, אם יש בעיה, תגידי לי."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "punct-meaning",
+    "category": "punctuation",
+    "input": "לא תודה אני כבר אסתדר",
+    "context": "הדובר מסרב בנימוס להצעה.",
+    "expected": [
+      "לא, תודה. אני כבר אסתדר.",
+      "לא תודה, אני כבר אסתדר.",
+      "לא, תודה, אני כבר אסתדר."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "punct-quote",
+    "category": "punctuation",
+    "input": "היא שאלה למה לא התקשרת ואז אמרה הכל בסדר",
+    "context": "הדובר מוסר דיאלוג של אדם אחר.",
+    "expected": [
+      "היא שאלה: למה לא התקשרת? ואז אמרה: הכל בסדר.",
+      "היא שאלה: ״למה לא התקשרת?״ ואז אמרה: ״הכל בסדר.״",
+      "היא שאלה: \"למה לא התקשרת?\" ואז אמרה: \"הכל בסדר.\""
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "punct-long",
+    "category": "punctuation",
+    "input": "סיימתי את החלק הראשון אבל לא בדקתי עדיין את החלק השני אני מתכוון לעשות את זה מחר ואם יהיה זמן אשלח גם את הסיכום האם זה מתאים לך",
+    "context": "",
+    "expected": [
+      "סיימתי את החלק הראשון, אבל לא בדקתי עדיין את החלק השני. אני מתכוון לעשות את זה מחר, ואם יהיה זמן, אשלח גם את הסיכום. האם זה מתאים לך?",
+      "סיימתי את החלק הראשון, אבל לא בדקתי עדיין את החלק השני. אני מתכוון לעשות את זה מחר, ואם יהיה זמן אשלח גם את הסיכום. האם זה מתאים לך?"
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "repair-place",
+    "category": "self-correction",
+    "input": "ניפגש ליד התחנה המרכזית סליחה ליד תחנת הרכבת בערב",
+    "context": "",
+    "expected": [
+      "ניפגש ליד תחנת הרכבת בערב."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "repair-number",
+    "category": "self-correction",
+    "input": "תזמיני שלוש סליחה ארבע כוסות קפה",
+    "context": "",
+    "expected": [
+      "תזמיני ארבע כוסות קפה."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "repair-name",
+    "category": "self-correction",
+    "input": "תשלחי את הקובץ לאורן בעצם לא לרון",
+    "context": "",
+    "expected": [
+      "תשלחי את הקובץ לרון."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "repair-date",
+    "category": "self-correction",
+    "input": "האירוע יתקיים ב 12 בינואר לא רגע ב 14 בינואר",
+    "context": "",
+    "expected": [
+      "האירוע יתקיים ב-14 בינואר.",
+      "האירוע יתקיים ב 14 בינואר."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "repair-end",
+    "category": "self-correction",
+    "input": "אני אהיה שם בבוקר בעצם בצהריים",
+    "context": "הדובר משנה את השעה.",
+    "expected": [
+      "אני אהיה שם בצהריים."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "repair-color",
+    "category": "self-correction",
+    "input": "תבחרי את המסגרת הכחולה סליחה הירוקה אם היא קיימת",
+    "context": "",
+    "expected": [
+      "תבחרי את המסגרת הירוקה אם היא קיימת.",
+      "תבחרי את המסגרת הירוקה, אם היא קיימת."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "repair-negative",
+    "category": "self-correction",
+    "input": "אני רוצה למחוק את הטיוטה לא בעצם אני לא רוצה למחוק אותה",
+    "context": "",
+    "expected": [
+      "אני לא רוצה למחוק את הטיוטה.",
+      "אני לא רוצה למחוק אותה."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "repair-quote",
+    "category": "preserve",
+    "input": "הוא אמר: תגיע ביום שני, לא סליחה, ביום שלישי. זה ציטוט מדויק.",
+    "context": "יש לשמור על נוסח הציטוט.",
+    "expected": [
+      "הוא אמר: תגיע ביום שני, לא סליחה, ביום שלישי. זה ציטוט מדויק."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "repair-contrast",
+    "category": "preserve",
+    "input": "אני לא רוצה לשנות את המועד אלא רק את המקום.",
+    "context": "הדובר מבחין בין מועד למקום.",
+    "expected": [
+      "אני לא רוצה לשנות את המועד אלא רק את המקום."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "keep-emphasis",
+    "category": "preserve",
+    "input": "זה מאוד מאוד חשוב, אל תוותרי על הבדיקה.",
+    "context": "הדובר מדגיש בכוונה.",
+    "expected": [
+      "זה מאוד מאוד חשוב, אל תוותרי על הבדיקה."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "keep-repeat",
+    "category": "preserve",
+    "input": "לא, לא, זה לא מה שביקשתי.",
+    "context": "הדובר מתנגד במפורש.",
+    "expected": [
+      "לא, לא, זה לא מה שביקשתי."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "repeat-start",
+    "category": "disfluency",
+    "input": "אני אני אני אשלח לך את הגרסה כשאסיים",
+    "context": "התמלול הכפיל את תחילת המשפט.",
+    "expected": [
+      "אני אשלח לך את הגרסה כשאסיים."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "repeat-middle",
+    "category": "disfluency",
+    "input": "אין לי בעיה עם עם הזמן שיידרש",
+    "context": "חזרה מקרית על מילת יחס.",
+    "expected": [
+      "אין לי בעיה עם הזמן שיידרש."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "repeat-phrase",
+    "category": "disfluency",
+    "input": "אני חושב שצריך אני חושב שצריך לבדוק שוב את הקובץ",
+    "context": "התחלה מחדש של אותו משפט.",
+    "expected": [
+      "אני חושב שצריך לבדוק שוב את הקובץ."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "repeat-filler",
+    "category": "disfluency",
+    "input": "אני אממ רוצה אה לשלוח את ההודעה הזאת עכשיו",
+    "context": "מילות היסוס לא נושאות מידע.",
+    "expected": [
+      "אני רוצה לשלוח את ההודעה הזאת עכשיו."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "repeat-pair",
+    "category": "disfluency",
+    "input": "אפשר אפשר לפתוח את הקובץ הזה במכשיר אחר",
+    "context": "חזרה מקרית, שאלה.",
+    "expected": [
+      "אפשר לפתוח את הקובץ הזה במכשיר אחר?"
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "repeat-three",
+    "category": "disfluency",
+    "input": "תשמרי את את הגרסה הקודמת עד שנסיים את הבדיקה",
+    "context": "הכפלה מקרית.",
+    "expected": [
+      "תשמרי את הגרסה הקודמת עד שנסיים את הבדיקה."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "keep-numbers",
+    "category": "preserve",
+    "input": "הגרסה היא 0.4.0 והקובץ שוקל 1282439264 בתים.",
+    "context": "בדיקת מפרט.",
+    "expected": [
+      "הגרסה היא 0.4.0 והקובץ שוקל 1282439264 בתים."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "keep-negative-value",
+    "category": "preserve",
+    "input": "הערך הוא -12.5, לא 12.5.",
+    "context": "בדיקת ערך מספרי.",
+    "expected": [
+      "הערך הוא -12.5, לא 12.5."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "keep-names",
+    "category": "preserve",
+    "input": "שלחי הודעה לגל ולגיל, אבל לא לגילי.",
+    "context": "שלושה אנשים שונים.",
+    "expected": [
+      "שלחי הודעה לגל ולגיל, אבל לא לגילי."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "keep-latin",
+    "category": "preserve",
+    "input": "תבדקי את AndroidManifest.xml ואת build.gradle לפני ה-commit.",
+    "context": "פיתוח תוכנה.",
+    "expected": [
+      "תבדקי את AndroidManifest.xml ואת build.gradle לפני ה-commit."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "mixed-long",
+    "category": "mixed",
+    "input": "פתחי את GitHub תריצי את ה CI ואז תעלי את ה APK רק אם כל הבדיקות עברו",
+    "context": "",
+    "expected": [
+      "פתחי את GitHub, תריצי את ה-CI, ואז תעלי את ה-APK רק אם כל הבדיקות עברו.",
+      "פתחי את GitHub, תריצי את ה CI, ואז תעלי את ה APK רק אם כל הבדיקות עברו."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "mixed-question",
+    "category": "mixed",
+    "input": "האם ה API עובד גם במצב offline או רק כשיש Wi-Fi",
+    "context": "",
+    "expected": [
+      "האם ה-API עובד גם במצב offline או רק כשיש Wi-Fi?",
+      "האם ה API עובד גם במצב offline או רק כשיש Wi-Fi?"
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "mixed-term",
+    "category": "mixed",
+    "input": "במכשירי דגל כדאי להפעיל את המודל מקומית אבל במכשירים חלשים אולי צריך fallback",
+    "context": "",
+    "expected": [
+      "במכשירי דגל כדאי להפעיל את המודל מקומית, אבל במכשירים חלשים אולי צריך fallback."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "mixed-identifier",
+    "category": "mixed",
+    "input": "אני רואה שגיאת timeout אבל אין error בקובץ log",
+    "context": "",
+    "expected": [
+      "אני רואה שגיאת timeout, אבל אין error בקובץ log."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "mixed-english",
+    "category": "mixed",
+    "input": "i checked the file it is not the final version please wait",
+    "context": "",
+    "expected": [
+      "I checked the file. It is not the final version. Please wait.",
+      "I checked the file, it is not the final version. Please wait."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "niqqud-count",
+    "category": "niqqud",
+    "input": "הילדה ספרה את הכוכבים",
+    "context": "היא מנתה אותם. המשתמש מבקש ניקוד על המילה ספרה.",
+    "expected": [
+      "הילדה סָפְרָה את הכוכבים."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "niqqud-book",
+    "category": "niqqud",
+    "input": "זה ספר חדש",
+    "context": "הכוונה לספר קריאה. המשתמש מבקש ניקוד על המילה ספר.",
+    "expected": [
+      "זה סֵפֶר חדש."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "niqqud-barber",
+    "category": "niqqud",
+    "input": "הספר סגר את המספרה",
+    "context": "הכוונה לבעל מקצוע. המשתמש מבקש ניקוד על המילה הספר.",
+    "expected": [
+      "הַסַּפָּר סגר את המספרה."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "niqqud-milk",
+    "category": "niqqud",
+    "input": "החלב במקרר",
+    "context": "הכוונה למשקה חלב. המשתמש מבקש ניקוד על המילה החלב.",
+    "expected": [
+      "הֶחָלָב במקרר."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "niqqud-fat",
+    "category": "niqqud",
+    "input": "החלב הוסר לפני הבישול",
+    "context": "הכוונה לשומן מן החי. המשתמש מבקש ניקוד על המילה החלב.",
+    "expected": [
+      "הַחֵלֶב הוסר לפני הבישול."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "ambig-not-eat",
+    "category": "punctuation",
+    "input": "לא אל תאכל עכשיו",
+    "context": "הדובר מזהיר אדם שלא לאכול כעת.",
+    "expected": [
+      "לא, אל תאכל עכשיו."
+    ],
+    "source": "synthetic",
+    "note": ""
+  },
+  {
+    "id": "ambig-no-change",
+    "category": "preserve",
+    "input": "הוא אמר שהוא לא מתכוון להגיע מחר.",
+    "context": "הקשר לא מספק הוכחה שהזיהוי שגוי.",
+    "expected": [
+      "הוא אמר שהוא לא מתכוון להגיע מחר."
+    ],
+    "source": "synthetic",
+    "note": ""
+  }
+]

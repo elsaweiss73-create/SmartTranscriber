@@ -24,3 +24,5 @@ Read the latest dated development notes and android/README.md before changing th
 - [Flagship throughput and Google ASR regression](2026-12-17%20-%20Flagship%20throughput%20and%20Google%20ASR%20regression.html): external model throughput, estimated latency and concrete context/repetition regression cases; no physical benchmark or code change.
 
 - [Text correction benchmark review](2026-12-17%20-%20Text%20correction%20benchmark%20review.html): actual 14-case outcomes, three limitations, need for expanded independent language corpus and physical-device tests.
+
+- [Language challenge corpus](2026-12-17%20-%20Language%20challenge%20corpus.html): 71 annotated harder text cases, both pinned models versus rule-only baseline; CI results pending; APK unchanged.
