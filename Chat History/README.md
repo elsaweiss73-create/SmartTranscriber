@@ -18,3 +18,5 @@ Read the latest dated development notes and android/README.md before changing th
 - [Galaxy A07 test readiness](2026-12-17%20-%20Galaxy%20A07%20test%20readiness.html): ARM64 compatibility checked; 4GB RAM may be marginal, physical device validation still pending.
 
 - [Hybrid local and remote inference proposal](2026-12-17%20-%20Hybrid%20local%20and%20remote%20inference%20proposal.html): optional server fallback after real-device measurements; consent and cost limits, no deployment yet.
+
+- [Flagship Android and iOS compatibility](2026-12-17%20-%20Flagship%20Android%20and%20iOS%20compatibility.html): hardware comparison, CPU-only current runtime, larger model/accelerator and native iOS possibilities; no physical benchmarks yet.
