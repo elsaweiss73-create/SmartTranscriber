@@ -22,3 +22,5 @@ Read the latest dated development notes and android/README.md before changing th
 - [Flagship Android and iOS compatibility](2026-12-17%20-%20Flagship%20Android%20and%20iOS%20compatibility.html): hardware comparison, CPU-only current runtime, larger model/accelerator and native iOS possibilities; no physical benchmarks yet.
 
 - [Flagship throughput and Google ASR regression](2026-12-17%20-%20Flagship%20throughput%20and%20Google%20ASR%20regression.html): external model throughput, estimated latency and concrete context/repetition regression cases; no physical benchmark or code change.
+
+- [Text correction benchmark review](2026-12-17%20-%20Text%20correction%20benchmark%20review.html): actual 14-case outcomes, three limitations, need for expanded independent language corpus and physical-device tests.
