@@ -24,3 +24,12 @@ To allow safe side-by-side testing, change experimental APK application id to `i
 
 ## Benchmark preparation
 Created `tests/semantic_bench/`: 14 synthetic Hebrew/mixed-language/English cases covering context, names, punctuation, ambiguity, numeric preservation, and self-correction; offline JSONL scoring script reports exact-match, reference word edit rate, preservation errors and median latency. A dry run using fixture references produced 14/14 and zero word edit errors; this tests the scorer, not real model accuracy. Run actual results on a compatible device/model before promotion.
+
+## Verified experimental build checkpoint
+
+- Source: `b289e3cba401833928039a454179e136d70a2e7f`; CI [49951045163](https://github.com/elsaweiss73-create/SmartTranscriber/actions/runs/49951045163) **successful** including all 68 Java tests, native ARM64 build, APK staging and artifact upload.
+- Verified ZIP SHA-256 `ae01636621f2b6bc889833a25aaca57d6b69d029ee4d28a4fac60088a193cf60`; both APK checksums match CI.
+- Release `Morin-Keyboard-AI-0.3.0-experimental.apk`, 6,914,849 bytes; SHA-256 `a87e052ca5f88e7a65cee908a340ee15b807269113930259019aaca6bd29b68d`. Stored in private project Library. Signature v1/v2/v3 verified; certificate matches the stable release.
+- Parsed compiled manifests: stable package `il.morin.keyboard` v2; experimental package `il.morin.keyboard.experimental` v3; both declare RECORD_AUDIO only, no INTERNET. Native library `lib/arm64-v8a/libmorin_semantic.so` and upstream license present.
+- The experimental app installs separately; no shared dictionary or model storage with stable. It has no model weights. No physical install, model import, inference-quality, latency, battery, runtime or memory-pressure verification yet. Stable 0.2.0 stays recommended.
+- Next: run benchmark with a trusted Hebrew-capable quantized GGUF and verify on the intended phone before merging; device test checklist and synthetic benchmark already committed. Improve automatic multi-edit learning, spoken self-correction, Hebrew diacritization and offline ASR support in subsequent stages. Do not label the overall product complete until remaining functional and device checks pass.
