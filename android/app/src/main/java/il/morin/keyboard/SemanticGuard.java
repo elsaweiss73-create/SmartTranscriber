@@ -46,7 +46,13 @@ public final class SemanticGuard {
         for(String w:CorrectionEngine.wordsOnly(context==null?"":context).split(" +"))known.add(base(w).toLowerCase(Locale.ROOT));
         for(int i=0;i<a.length;i++){
             String before=base(a[i]).toLowerCase(Locale.ROOT),after=base(b[i]).toLowerCase(Locale.ROOT);
-            if(!before.equals(after)&&(!known.contains(after)||after.length()<2))return null;
+            if(!before.equals(after)&&(!known.contains(after)||!ContextAlternatives.similar(before,after)))return null;
+        }
+        // Existing sentence endings came from the recognizer/rule engine. Do not erase
+        // them or change a statement to a question merely on the model's guess.
+        if(original.matches("(?s).*[.!?…]$")){
+            char end=original.charAt(original.length()-1);
+            out=out.replaceFirst("[.!?…]+$","")+end;
         }
         return out;
     }

@@ -2,7 +2,7 @@ name: Morin local model benchmark
 on:
   push:
     branches: [morin-keyboard-local-model]
-    paths: ['android/app/src/main/cpp/**', 'android/app/src/main/java/il/morin/keyboard/Semantic*.java', 'tests/semantic_bench/host/**', 'tests/semantic_bench/candidates.json', 'tests/semantic_bench/run_host.py', '.github/workflows/morin-model-benchmark.yml']
+    paths: ['android/app/src/main/cpp/**', 'android/app/src/main/java/il/morin/keyboard/Semantic*.java', 'android/app/src/main/java/il/morin/keyboard/ContextAlternatives.java', 'tests/semantic_bench/host/**', 'tests/semantic_bench/candidates.json', 'tests/semantic_bench/run_host.py', '.github/workflows/morin-model-benchmark.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
           cmake -S android/app/src/main/cpp -B /tmp/morin-host -DCMAKE_BUILD_TYPE=Release
           cmake --build /tmp/morin-host --target morin_semantic --parallel 4
           mkdir -p /tmp/morin-java
-          javac --release 17 -encoding UTF-8 -d /tmp/morin-java android/app/src/main/java/il/morin/keyboard/{CorrectionEngine,SemanticGuard,SemanticPrompt}.java tests/semantic_bench/host/LocalSemanticService.java
+          javac --release 17 -encoding UTF-8 -d /tmp/morin-java android/app/src/main/java/il/morin/keyboard/{CorrectionEngine,SemanticGuard,SemanticPrompt,ContextAlternatives}.java tests/semantic_bench/host/LocalSemanticService.java
       - name: Test actual models
         run: python3 tests/semantic_bench/run_host.py /tmp/morin-java /tmp/morin-host/libmorin_semantic.so
       - uses: actions/upload-artifact@v4

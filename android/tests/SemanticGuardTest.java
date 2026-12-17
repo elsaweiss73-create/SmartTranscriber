@@ -21,6 +21,11 @@ public class SemanticGuardTest {
         eq(SemanticGuard.validateContextual("מורים תני לי תשובה","מורין, תני לי תשובה.","השיחה עם מורין"),"מורין, תני לי תשובה.");
         eq(SemanticGuard.validateContextual("אני רוצה ללכת","אני רוצה.",""),null);
         eq(SemanticGuard.validateContextual("מה שלומך היום","מה שלומך היום?",""),"מה שלומך היום?");
-        System.out.println("18 semantic-output guard checks passed");
+        eq(SemanticGuard.validateContextual("מורים תני לי תשובה.","מורין, תני לי תשובה","השיחה עם מורין"),"מורין, תני לי תשובה.");
+        eq(SemanticGuard.validateContextual("מורים הגיעו לבית הספר.","מורים הגיעו לבית הספר?",""),"מורים הגיעו לבית הספר.");
+        eq(ContextAlternatives.pairs("תפתחי לי תאורן חדש","המונח הוא תאורון"),java.util.List.of("תאורן -> תאורון"));
+        eq(ContextAlternatives.pairs("מורים הגיעו לבית הספר","מורים ומורין"),java.util.List.of());
+        eq(ContextAlternatives.pairs("תאורן","תאורון תאורר"),java.util.List.of());
+        System.out.println("23 semantic-output and contextual-candidate checks passed");
     }
 }

@@ -50,6 +50,7 @@ public final class LocalSemanticService extends Service {
                 if(out!=null)candidate=SemanticGuard.validateContextual(input,new String(out,StandardCharsets.UTF_8),contextHint);
             }catch(RuntimeException|LinkageError ignored){}
             busy=false;active=0;
+            if(input.equals(candidate)){answer(reply,id,null,"לא נמצא תיקון נוסף");return;}
             answer(reply,id,candidate,candidate==null?"לא התקבל תיקון מקומי בטוח בזמן שהוקצב":"תיקון AI מקומי מוכן לבדיקה");
         });
     }

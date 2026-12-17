@@ -15,13 +15,14 @@ public final class LocalSemanticService {
         long id=0;
         for(String line:Files.readAllLines(Paths.get(args[2]),StandardCharsets.UTF_8)){
             String[] parts=line.split("\t",-1);String input=decode(parts[1]),hint=decode(parts[2]);
-            String request=SemanticPrompt.request(input,hint);
+            String baseline=CorrectionEngine.correct(input,"",hint,Collections.emptyList(),true,false).text;
+            String request=SemanticPrompt.request(baseline,hint);
             long start=System.nanoTime();
             byte[] output=nativeCorrect(bytes(args[1]),bytes(system),bytes(request),++id,4);
             long ms=(System.nanoTime()-start)/1000000L;
             String raw=output==null?null:new String(output,StandardCharsets.UTF_8);
-            String guarded=SemanticGuard.validateContextual(input,raw,hint);
-            System.out.println(parts[0]+"\t"+ms+"\t"+(guarded!=null)+"\t"+encode(raw)+"\t"+encode(guarded==null?input:guarded));
+            String guarded=SemanticGuard.validateContextual(baseline,raw,hint);
+            System.out.println(parts[0]+"\t"+ms+"\t"+(guarded!=null)+"\t"+encode(raw)+"\t"+encode(guarded==null?baseline:guarded));
         }
     }
 }
