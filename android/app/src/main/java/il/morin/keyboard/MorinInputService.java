@@ -113,6 +113,7 @@ public final class MorinInputService extends InputMethodService {
     }
     @Override public void onStartInputView(EditorInfo info,boolean restarting){
         super.onStartInputView(info,restarting);editor=info;
+        new ModelInstaller(this).resumePending();
         if(info!=null && (info.inputType&InputType.TYPE_MASK_CLASS)==InputType.TYPE_CLASS_NUMBER){symbols=true;niqqud=false;}
         if(rows!=null){buildKeys();updateControls();}
     }

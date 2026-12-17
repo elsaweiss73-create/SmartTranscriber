@@ -1,0 +1,17 @@
+REVIEW punct-question word_edits 0 output "מה שלומך היום"
+REVIEW punct-statement word_edits 0 output "אני יוצא עכשיו אחזור בערב"
+REVIEW name-context word_edits 1 output "מורים תני לי תשובה"
+PASS name-no-change word_edits 0 output "מורים הגיעו לבית הספר."
+REVIEW custom-term word_edits 1 output "תפתחי לי תאורן חדש"
+PASS entity-preserve word_edits 0 output "שלחי את הקובץ לדניאל ולמיכל"
+PASS numbers word_edits 0 output "המחיר הוא 120 שקל ועוד 25 שקל למשלוח"
+PASS ambiguity word_edits 0 output "אני רוצה לפתוח חלון"
+REVIEW self-correction word_edits 4 output "ניפגש ביום שני, לא סליחה ביום שלישי."
+PASS self-correction-negation word_edits 0 output "אני לא רוצה לשנות את התאריך"
+PASS code-switch word_edits 0 output "פתחי את GitHub ותבדקי את ה commit."
+REVIEW niqqud-meaning word_edits 0 output "הילד ספר את הכוכבים"
+REVIEW preserve-quotation word_edits 0 output "הוא אמר לא סליחה זה לא מה שאמרתי"
+REVIEW english word_edits 0 output "please check if the build has finished"
+Exact 6/14; missing 0; word edit rate 0.083; preservation errors 0
+Median latency ms: 1328.5
+

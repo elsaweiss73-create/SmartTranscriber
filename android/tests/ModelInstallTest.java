@@ -12,9 +12,12 @@ public final class ModelInstallTest {
     public static void main(String[] args)throws Exception{
         long gb=1024L*1024*1024;
         yes(ModelCatalog.select(6*gb,8*gb)==ModelCatalog.HEBREW);
-        yes(ModelCatalog.select(2*gb,8*gb)==ModelCatalog.LIGHT);
-        yes(ModelCatalog.select(6*gb,1_500_000_000L)==ModelCatalog.LIGHT);
+        yes(ModelCatalog.select(2*gb,8*gb)==null);
+        yes(ModelCatalog.select(6*gb,1_500_000_000L)==null);
+        yes(ModelCatalog.select(4*gb,3*gb)==ModelCatalog.HEBREW);
         yes(ModelCatalog.select(gb,8*gb)==null);
+        yes(ModelCatalog.byId("qwen-light")==null);
+        yes(ModelCatalog.byId("qwen-medium")==null);
         yes(ModelCatalog.select(6*gb,500_000_000L)==null);
         for(ModelCatalog.Candidate c:ModelCatalog.all()){
             yes(c.url.startsWith("https://huggingface.co/")&&!c.url.contains("/main/"));

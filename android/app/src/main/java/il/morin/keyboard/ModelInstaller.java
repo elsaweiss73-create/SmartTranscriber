@@ -58,6 +58,11 @@ final class ModelInstaller {
             }catch(RuntimeException e){return "לא ניתן להתחיל הורדה במכשיר זה.";}
         }
     }
+    /** Resume a completed pending download whenever the keyboard is opened, without
+     * requiring the user to return to setup. Query and verification stay off the IME thread. */
+    void resumePending(){
+        if(prefs.getLong(ID,-1)>=0&&!VERIFYING.get())worker.execute(this::status);
+    }
     String status(){
         long id=prefs.getLong(ID,-1);
         if(id<0){

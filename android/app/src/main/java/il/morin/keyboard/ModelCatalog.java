@@ -16,13 +16,11 @@ public final class ModelCatalog {
         "EMD123/DictaLM-3.0-1.7B-Instruct-Q4_K_M-GGUF","2f41ecf9bdeb2d75ff4dd85266970402c59c14d8",
         "dictalm-3.0-1.7b-instruct-q4_k_m.gguf","68998faec0aee53a93ba116dd0a89e9857092a3e693578aff52502148a3d6707",
         1107404704L,3400L*MIB);
-    public static final Candidate LIGHT=new Candidate("qwen-light","Qwen3 0.6B (קל)",
-        "ggml-org/Qwen3-0.6B-GGUF","afe8ad3577aa22500b3cd1c880f153b3b0e1cae8",
-        "Qwen3-0.6B-Q4_0.gguf","da2572f16c06133561ce56accaa822216f2391ef4d37fba427801cd6736417d4",
-        428970080L,1800L*MIB);
-    public static Candidate[] all(){return new Candidate[]{HEBREW,LIGHT};}
+    // Only the Hebrew candidate is approved for this installer. Qwen candidates
+    // remain in the reproducible benchmark; do not silently downgrade on low RAM.
+    public static Candidate[] all(){return new Candidate[]{HEBREW};}
     public static Candidate byId(String id){for(Candidate c:all())if(c.id.equals(id))return c;return null;}
-    /** Hebrew quality is preferred when memory and temporary disk space allow. */
+    /** Install the chosen model only when memory and temporary disk space allow. */
     public static Candidate select(long ramBytes,long freeBytes){
         for(Candidate c:all())if(ramBytes>=c.minTotalRam&&freeBytes>=c.requiredSpareBytes())return c;
         return null;
