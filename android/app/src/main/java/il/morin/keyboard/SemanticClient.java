@@ -12,7 +12,7 @@ final class SemanticClient {
     private ServiceConnection connection;
     private long request=0;
     SemanticClient(Context c){context=c;}
-    void correct(String text,Callback callback){
+    void correct(String text,String contextHint,Callback callback){
         cancel();
         long id=SystemClock.elapsedRealtimeNanos();request=id;
         Messenger receiver=new Messenger(new Handler(Looper.getMainLooper(),m->{
@@ -24,7 +24,7 @@ final class SemanticClient {
             @Override public void onServiceConnected(ComponentName name,IBinder binder){
                 if(request!=id)return;service=new Messenger(binder);
                 Message m=Message.obtain(null,LocalSemanticService.START);Bundle b=new Bundle();
-                b.putLong("id",id);b.putString("text",text);m.setData(b);m.replyTo=receiver;
+                b.putLong("id",id);b.putString("text",text);b.putString("context",contextHint);m.setData(b);m.replyTo=receiver;
                 try{service.send(m);}catch(RemoteException e){finish();callback.done(null,"המנוע המקומי לא זמין");}
             }
             @Override public void onServiceDisconnected(ComponentName name){if(request==id){finish();callback.done(null,"תהליך המודל המקומי נסגר");}}

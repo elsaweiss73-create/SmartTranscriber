@@ -240,7 +240,8 @@ public final class MorinInputService extends InputMethodService {
         if(text.length()>1000){setStatus("AI מקומי ניסיוני מוגבל ל-1,000 תווים בהכתבה");return;}
         long generation=editorGeneration;String source=raw;
         semanticBusy=true;rawMode=false;setStatus("AI מקומי מעבד… לחץ AI לביטול");
-        semantic.correct(text,(value,status)->{
+        String hint=context.length()>600?context.substring(context.length()-600):context;
+        semantic.correct(text,hint,(value,status)->{
             semanticBusy=false;
             if(generation!=editorGeneration||!source.equals(raw)||!personalAllowed()||editingPreview)return;
             if(value!=null){semanticResult=value;refreshPreview("");}

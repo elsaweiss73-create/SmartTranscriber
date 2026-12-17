@@ -15,3 +15,9 @@ Avi's direction: continue engineering rather than wait for the dictionary to fil
 ## Important limits
 
 Actual local semantic inference has not yet run against a Hebrew model on the user's Android device. CI native compilation is required first. Do not claim a working pretrained model or deliver an experimental package as production before verification. No model weights were downloaded or installed. A trusted compact Hebrew GGUF test model and device-specific RAM/storage/latency/battery evaluation remain necessary. Comprehensive niqqud, independent offline speech recognition, full self-correction and keyboard prediction are separate open tasks. No API fees or hosting purchased.
+
+## First experimental CI result and next revision
+
+Native build CI [49950298981](https://github.com/elsaweiss73-create/SmartTranscriber/actions/runs/49950298981), source ca2b8a2abb0cdeeb776cc9c4fb39d4c1e2c2dbbe, completed successfully. This validates compilation, Java tests and Android native packaging only; no Hebrew GGUF was loaded on a physical phone.
+
+To allow safe side-by-side testing, change experimental APK application id to `il.morin.keyboard.experimental` and label it "Morin Keyboard AI (Experiment)"; primary `il.morin.keyboard` remains untouched. The experimental app starts with separate learning storage. The native model can use up to 600 characters of consented temporary editing/copy context on explicit AI request; the original draft alone is used for output validation. Strengthen numeric token preservation (separate numbers and decimal boundaries); 9 semantic guard tests now pass, 68 total local checks. A fresh CI build is required for these changes.

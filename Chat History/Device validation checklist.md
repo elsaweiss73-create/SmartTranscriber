@@ -10,7 +10,7 @@ Status: pending; these checks have not been recorded as passed. Use a test field
 5. Record device model, Android version, observed behavior, version, reproduction steps, and outcome. No actual private text in screenshots or logs.
 
 ## Experimental 0.3.0 only after build verification
-1. Install only an explicitly labeled experimental signed build and only if willing to use a test version; version code is higher than stable 0.2.0, so do not dismantle the stable workflow until a confirmed successor is ready.
+1. Install the separately identified package il.morin.keyboard.experimental only when explicitly labeled experimental and signed. It can coexist with stable 0.2.0; use the keyboard switcher to return to stable without uninstalling either.
 2. Import a trusted, licensed, compact Hebrew-capable GGUF model from local storage with adequate free space. Record source/version/quantization, size, hash, and license. Do not include private file contents in Git.
 3. Check ordinary correction still works with no GGUF model. Load a synthetic Hebrew transcript and press AI. Compare raw/ordinary/AI suggestions, elapsed time, model process memory, battery and stability. Do not use real conversations in benchmark logs.
 4. Verify cancellation, field switching, private mode, low-memory fallback, removal of model, failed/corrupted import preserving previous valid file, and number preservation. Model output should never auto-insert.

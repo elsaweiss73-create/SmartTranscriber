@@ -26,7 +26,7 @@ public final class SetupActivity extends Activity {
         ScrollView scroll=new ScrollView(this);LinearLayout root=new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);root.setPadding(dp(22),dp(22),dp(22),dp(22));
         root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);scroll.addView(root);setContentView(scroll);
-        TextView title=text("Morin Keyboard",28);title.setTextColor(0xff176b65);root.addView(title);
+        TextView title=text("Morin Keyboard AI — ניסוי נפרד",28);title.setTextColor(0xff176b65);root.addView(title);
         root.addView(text("הפעל את המקלדת והתחל להכתיב בכל אפליקציה.",17));
         root.addView(button("1. הפעלת המקלדת",()->startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))));
         root.addView(button("2. בחירת Morin Keyboard",()->((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).showInputMethodPicker()));

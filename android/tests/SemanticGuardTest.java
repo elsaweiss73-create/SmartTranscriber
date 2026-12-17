@@ -6,10 +6,12 @@ public class SemanticGuardTest {
         eq(SemanticGuard.validate("אני רוצה ללכת הביתה","אני רוצה ללכת הביתה."),"אני רוצה ללכת הביתה.");
         eq(SemanticGuard.validate("תכתוב לי תאורן חדש","תכתוב לי תאורון חדש"),"תכתוב לי תאורון חדש");
         eq(SemanticGuard.validate("יש לי 25 שקל","יש לי 50 שקל"),null);
+        eq(SemanticGuard.validate("המספרים 12 34 נשמרו","המספרים 1234 נשמרו"),null);
+        eq(SemanticGuard.validate("המחיר 2.50 שקל","המחיר 250 שקל"),null);
         eq(SemanticGuard.validate("אני רוצה להגיע הביתה","אין לי שום כוונה לשתף פעולה"),null);
         eq(SemanticGuard.validate("שלום מורין","<think>internal</think>שלום מוֹרִין"),"שלום מוֹרִין");
         eq(SemanticGuard.validate("שלום מורין","<think>incomplete"),null);
         eq(SemanticGuard.validate("שלום מורין","```שלום מורין```"),null);
-        System.out.println("7 semantic-output guard checks passed");
+        System.out.println("9 semantic-output guard checks passed");
     }
 }

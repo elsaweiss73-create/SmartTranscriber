@@ -28,8 +28,13 @@ public final class SemanticGuard {
         }
         if(prev[b.length]>Math.max(1,(int)Math.ceil(a.length*.30)))return null;
         // Numeric values must remain identical and in order.
-        if(!original.replaceAll("[^\\p{N}]","").equals(out.replaceAll("[^\\p{N}]","")))return null;
+        if(!numbers(original).equals(numbers(out)))return null;
         return out;
+    }
+    private static List<String> numbers(String s){
+        List<String> out=new ArrayList<>();
+        java.util.regex.Matcher m=java.util.regex.Pattern.compile("[+−-]?\\p{N}+(?:[.,:/-]\\p{N}+)*").matcher(s);
+        while(m.find())out.add(m.group());return out;
     }
     private static String base(String word){return word.replaceAll("[\\p{M}]","");}
 }

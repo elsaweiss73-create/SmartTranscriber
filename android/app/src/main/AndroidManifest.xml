@@ -4,7 +4,7 @@
     <queries>
         <intent><action android:name="android.speech.RecognitionService" /></intent>
     </queries>
-    <application android:label="Morin Keyboard" android:allowBackup="false" android:theme="@style/AppTheme" android:supportsRtl="true">
+    <application android:label="Morin Keyboard AI (Experiment)" android:allowBackup="false" android:theme="@style/AppTheme" android:supportsRtl="true">
         <activity android:name=".SetupActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -12,7 +12,7 @@
             </intent-filter>
         </activity>
         <service android:name=".LocalSemanticService" android:process=":semantic" android:exported="false" />
-        <service android:name=".MorinInputService" android:label="Morin Keyboard" android:exported="true" android:permission="android.permission.BIND_INPUT_METHOD">
+        <service android:name=".MorinInputService" android:label="Morin Keyboard AI (Experiment)" android:exported="true" android:permission="android.permission.BIND_INPUT_METHOD">
             <intent-filter><action android:name="android.view.InputMethod" /></intent-filter>
             <meta-data android:name="android.view.im" android:resource="@xml/input_method" />
         </service>
