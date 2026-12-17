@@ -13,7 +13,7 @@ import android.widget.*;
 public final class SetupActivity extends Activity {
     private PersonalStore store;
     private AdaptiveMemory memory;
-    private TextView count, memoryCount;
+    private TextView count, memoryCount, semanticStatus;
     private int dp(float x){return (int)(x*getResources().getDisplayMetrics().density+.5f);}
     private TextView text(String t,int size){TextView v=new TextView(this);v.setText(t);v.setTextSize(size);v.setPadding(0,dp(6),0,dp(6));return v;}
     private Button button(String t,Runnable run){Button b=new Button(this);b.setText(t);b.setAllCaps(false);b.setOnClickListener(v->run.run());return b;}
@@ -51,6 +51,17 @@ public final class SetupActivity extends Activity {
             .setNegativeButton("ביטול",null).setPositiveButton("מחק",(d,w)->{
                 memory.clear(()->runOnUiThread(this::refreshMemory));refreshMemory();
             }).show()));
+        root.addView(text("מודל שפה מקומי — ניסוי",21));
+        root.addView(text("אפשר לייבא קובץ GGUF תואם (ARM64, עד כ-1.8GB). המודל לא נכלל ב-APK, לא נשלח לשרת ולא נבחר אוטומטית. מומלץ לבדוק תאימות ורישיון לפני ייבוא. תיקון AI בשדה רגיל מופעל רק בלחיצה ונשאר בטיוטה לבדיקה; אם הזיכרון או המודל לא מתאימים, נשאר התיקון הרגיל.",14));
+        semanticStatus=text("",14);root.addView(semanticStatus);refreshSemantic();
+        root.addView(button("בחר קובץ GGUF",()->{
+            Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.addCategory(Intent.CATEGORY_OPENABLE);
+            startActivityForResult(i,51);
+        }));
+        root.addView(button("הסר מודל GGUF",()->new AlertDialog.Builder(this).setMessage("להסיר את עותק המודל המקומי?")
+            .setNegativeButton("ביטול",null).setPositiveButton("הסר",(d,w)->SemanticModelFile.delete(this,message->runOnUiThread(()->{
+                refreshSemantic();Toast.makeText(this,message,Toast.LENGTH_SHORT).show();
+            }))).show()));
         root.addView(text("מילון אישי",21));
         count=text("",14);root.addView(count);refreshCount();
         EditText wrong=new EditText(this);wrong.setHint("כפי שתומלל");root.addView(wrong);
@@ -65,9 +76,21 @@ public final class SetupActivity extends Activity {
                 .setMessage("למחוק את כל התיקונים שנלמדו?").setNegativeButton("ביטול",null)
                 .setPositiveButton("מחק",(d,w)->{store.clear();refreshCount();}).show()));
         root.addView(text("במקלדת: הכתבה → בדוק מקור או תיקון → ערוך לפי הצורך באמצעות מקשי המקלדת → הכנס. כשהלמידה פעילה, תיקונים בעריכה לפני ההכנסה נלמדים אוטומטית. לתיקון לאחר הכנסה, סמן את המשפט המתוקן ולחץ למד. כפתור פרטי משבית למידה, הקשר ומנוע דיבור בענן.",14));
-        root.addView(text("גרסת ניסוי 0.2.0 • עברית ואנגלית",13));
+        root.addView(text("גרסת ניסוי 0.3.0 — מנוע GGUF ניסיוני • עברית ואנגלית",13));
     }
-    @Override protected void onResume(){super.onResume();if(count!=null)refreshCount();refreshMemory();}
+    @Override protected void onResume(){super.onResume();if(count!=null)refreshCount();refreshMemory();refreshSemantic();}
+    private void refreshSemantic(){
+        if(semanticStatus!=null)semanticStatus.setText(SemanticModelFile.available(this)?
+            "קובץ GGUF קיים במכשיר — טרם נבדקה תאימות":"לא יובא מודל GGUF");
+    }
+    @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){
+        super.onActivityResult(requestCode,resultCode,data);
+        if(requestCode!=51||resultCode!=RESULT_OK||data==null||data.getData()==null)return;
+        semanticStatus.setText("מייבא קובץ למכשיר…");
+        SemanticModelFile.importFile(this,data.getData(),message->runOnUiThread(()->{
+            refreshSemantic();Toast.makeText(this,message,Toast.LENGTH_LONG).show();
+        }));
+    }
     private void refreshMemory(){if(memoryCount!=null)memoryCount.setText(memory.status());}
     private void refreshCount(){int n=store.count();count.setText(n<0?"המילון המוצפן אינו זמין":n+" תיקונים אישיים נשמרו");}
 }

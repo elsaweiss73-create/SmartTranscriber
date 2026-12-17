@@ -1,0 +1,15 @@
+package il.morin.keyboard;
+import java.util.Objects;
+public class SemanticGuardTest {
+    static void eq(Object a,Object b){if(!Objects.equals(a,b))throw new AssertionError("Expected "+b+" got "+a);}
+    public static void main(String[] args){
+        eq(SemanticGuard.validate("אני רוצה ללכת הביתה","אני רוצה ללכת הביתה."),"אני רוצה ללכת הביתה.");
+        eq(SemanticGuard.validate("תכתוב לי תאורן חדש","תכתוב לי תאורון חדש"),"תכתוב לי תאורון חדש");
+        eq(SemanticGuard.validate("יש לי 25 שקל","יש לי 50 שקל"),null);
+        eq(SemanticGuard.validate("אני רוצה להגיע הביתה","אין לי שום כוונה לשתף פעולה"),null);
+        eq(SemanticGuard.validate("שלום מורין","<think>internal</think>שלום מוֹרִין"),"שלום מוֹרִין");
+        eq(SemanticGuard.validate("שלום מורין","<think>incomplete"),null);
+        eq(SemanticGuard.validate("שלום מורין","```שלום מורין```"),null);
+        System.out.println("7 semantic-output guard checks passed");
+    }
+}

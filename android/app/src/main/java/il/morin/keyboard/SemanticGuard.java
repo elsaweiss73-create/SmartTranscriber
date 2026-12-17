@@ -1,0 +1,35 @@
+package il.morin.keyboard;
+
+import java.util.*;
+
+/** A semantic model may propose a small edit only; user approval is always required. */
+public final class SemanticGuard {
+    private SemanticGuard(){}
+    public static String validate(String original,String candidate){
+        if(original==null||candidate==null)return null;
+        String out=candidate.trim();
+        if(out.startsWith("<think>")){
+            int end=out.indexOf("</think>");if(end<0)return null;out=out.substring(end+8).trim();
+        }
+        if(out.isEmpty()||out.contains("<")||out.contains(">")||out.contains("```")||out.contains("\uFFFD")||out.length()>1600)return null;
+        if(out.length()>Math.max(40,original.length()*1.5)||out.length()<original.length()*.50)return null;
+        String[] a=CorrectionEngine.wordsOnly(original).split(" +"),b=CorrectionEngine.wordsOnly(out).split(" +");
+        if(a.length>200||b.length>200)return null;
+        // Small token edit distance, ignoring punctuation and niqqud. No full-sentence rewrites.
+        int[] prev=new int[b.length+1],next=new int[b.length+1];
+        for(int j=0;j<=b.length;j++)prev[j]=j;
+        for(int i=1;i<=a.length;i++){
+            next[0]=i;
+            for(int j=1;j<=b.length;j++){
+                boolean same=base(a[i-1]).equalsIgnoreCase(base(b[j-1]));
+                next[j]=Math.min(Math.min(next[j-1]+1,prev[j]+1),prev[j-1]+(same?0:1));
+            }
+            int[] t=prev;prev=next;next=t;
+        }
+        if(prev[b.length]>Math.max(1,(int)Math.ceil(a.length*.30)))return null;
+        // Numeric values must remain identical and in order.
+        if(!original.replaceAll("[^\\p{N}]","").equals(out.replaceAll("[^\\p{N}]","")))return null;
+        return out;
+    }
+    private static String base(String word){return word.replaceAll("[\\p{M}]","");}
+}

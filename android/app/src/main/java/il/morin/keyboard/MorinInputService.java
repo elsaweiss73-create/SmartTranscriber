@@ -20,6 +20,9 @@ public final class MorinInputService extends InputMethodService {
     private final Handler handler=new Handler(Looper.getMainLooper());
     private PersonalStore store;
     private AdaptiveMemory memory;
+    private SemanticClient semantic;
+    private String semanticResult="";
+    private boolean semanticBusy=false;
     private LinearLayout root, rows, previewActions;
     private TextView status, mic, privacy;
     private EditText preview;
@@ -40,7 +43,7 @@ public final class MorinInputService extends InputMethodService {
         Pause(String p,boolean l){prefix=p;longPause=l;}
     }
 
-    @Override public void onCreate(){super.onCreate();store=PersonalStore.get(this);memory=AdaptiveMemory.get(this);}
+    @Override public void onCreate(){super.onCreate();store=PersonalStore.get(this);memory=AdaptiveMemory.get(this);semantic=new SemanticClient(this);}
     private int dp(float x){return (int)(x*getResources().getDisplayMetrics().density+.5f);}
     private GradientDrawable background(int color,float radius) {
         GradientDrawable d=new GradientDrawable();d.setColor(color);d.setCornerRadius(dp(radius));return d;
@@ -89,10 +92,12 @@ public final class MorinInputService extends InputMethodService {
         });
         previewActions=row(root,37);
         add(previewActions,button("מקור / תיקון",Color.WHITE,()->{
+            if(semanticBusy){setStatus("המנוע המקומי עדיין עובד");return;}
             if(editingPreview){setStatus("כדי לשמור את העריכה לחץ הכנס; ביטול משליך את הטיוטה");return;}
             rawMode=!rawMode;refreshPreview("");
         }),1.25f);
         add(previewActions,button("ערוך",Color.WHITE,this::beginPreviewEdit),.85f);
+        add(previewActions,button("AI",Color.WHITE,this::semanticCorrect),.7f);
         add(previewActions,button("הכנס טקסט",ACCENT,this::insertPreview),1.6f);
         add(previewActions,button("בטל",Color.WHITE,()->{cancelRecognition(true);clearPreview();setStatus("בוטל");}),.8f);
         previewActions.setVisibility(View.GONE);
@@ -192,12 +197,14 @@ public final class MorinInputService extends InputMethodService {
     }
     private String[] english(String s){if(shift)s=s.toUpperCase(Locale.US);return s.split("");}
     private void commitKey(String s){
+        if(semanticBusy){setStatus("לחץ AI לביטול לפני הקלדה");return;}
         if(editingPreview){editPreview(s);if(shift&&!hebrew&&!symbols){shift=false;buildKeys();}return;}
         if(active||awaiting){cancelRecognition(true);clearPreview();}
         InputConnection ic=getCurrentInputConnection();if(ic!=null)ic.commitText(s,1);
         if(shift&&!hebrew&&!symbols){shift=false;buildKeys();}
     }
     private void backspace(){
+        if(semanticBusy){setStatus("לחץ AI לביטול");return;}
         if(editingPreview){
             if(previewCursor>0){
                 int start=Character.offsetByCodePoints(preview.getText(),previewCursor,-1);
@@ -213,6 +220,7 @@ public final class MorinInputService extends InputMethodService {
         else ic.deleteSurroundingText(1,0);
     }
     private void enter(){
+        if(semanticBusy){setStatus("לחץ AI לביטול");return;}
         if(editingPreview){editPreview("\n");return;}
         if(active||awaiting){cancelRecognition(true);clearPreview();}
         InputConnection ic=getCurrentInputConnection();if(ic==null)return;
@@ -222,8 +230,26 @@ public final class MorinInputService extends InputMethodService {
         else ic.commitText("\n",1);
     }
 
+    private void semanticCorrect(){
+        if(semanticBusy){semantic.cancel();semanticBusy=false;setStatus("בוטל תיקון AI");return;}
+        if(!personalAllowed()||active||awaiting||editingPreview||raw.isEmpty()){
+            setStatus("AI זמין רק בתצוגת הכתבה רגילה לפני עריכה");return;
+        }
+        if(!SemanticModelFile.available(this)){setStatus("ייבא מודל GGUF בהגדרות Morin תחילה");return;}
+        String text=corrected("");
+        if(text.length()>1000){setStatus("AI מקומי ניסיוני מוגבל ל-1,000 תווים בהכתבה");return;}
+        long generation=editorGeneration;String source=raw;
+        semanticBusy=true;rawMode=false;setStatus("AI מקומי מעבד… לחץ AI לביטול");
+        semantic.correct(text,(value,status)->{
+            semanticBusy=false;
+            if(generation!=editorGeneration||!source.equals(raw)||!personalAllowed()||editingPreview)return;
+            if(value!=null){semanticResult=value;refreshPreview("");}
+            setStatus(status);
+        });
+    }
+    private void cancelSemantic(){if(semantic!=null)semantic.cancel();semanticBusy=false;semanticResult="";}
     private void beginPreviewEdit(){
-        if(active||awaiting||preview==null||raw.isEmpty()||editingPreview)return;
+        if(active||awaiting||semanticBusy||preview==null||raw.isEmpty()||editingPreview)return;
         editBase=preview.getText().toString();editingPreview=true;
         previewCursor=preview.length();preview.setCursorVisible(true);preview.setSelection(previewCursor);
         setStatus("עריכה: גע בטקסט להזזת הסמן, תקן במקלדת ולחץ הכנס");
@@ -369,6 +395,7 @@ public final class MorinInputService extends InputMethodService {
         return a+separator+b;
     }
     private String corrected(String partial){
+        if(!active&&!awaiting&&partial.isEmpty()&&!semanticResult.isEmpty())return semanticResult;
         String source=join(formatted,partial,false);
         List<CorrectionEngine.Rule> rules=personalAllowed()?store.rules(appScope):Collections.emptyList();
         boolean punctuation=store.prefs.getBoolean("punctuation",true),niqqud=store.prefs.getBoolean("name_niqqud",false);
@@ -397,15 +424,15 @@ public final class MorinInputService extends InputMethodService {
     }
     private void destroyRecognizer(){if(speech!=null){try{speech.destroy();}catch(RuntimeException ignored){}speech=null;}}
     private void cancelRecognition(boolean discard){
-        active=false;awaiting=false;recognitionGeneration++;handler.removeCallbacksAndMessages(null);
+        active=false;awaiting=false;recognitionGeneration++;handler.removeCallbacksAndMessages(null);cancelSemantic();
         if(speech!=null){try{speech.cancel();}catch(RuntimeException ignored){}destroyRecognizer();}
         if(discard){raw="";formatted="";lastPartial="";context="";appScope="";pauses.clear();}
         updateControls();
     }
-    private void clearPreview(){raw="";formatted="";lastPartial="";context="";appScope="";rawMode=false;pauses.clear();editingPreview=false;editBase="";previewCursor=0;
+    private void clearPreview(){cancelSemantic();raw="";formatted="";lastPartial="";context="";appScope="";rawMode=false;pauses.clear();editingPreview=false;editBase="";previewCursor=0;
         if(preview!=null){preview.setCursorVisible(false);preview.setText("");preview.setVisibility(View.GONE);}updateControls();}
     private void insertPreview(){
-        if(sensitive()||active||awaiting||raw.isEmpty()||!currentScope().equals(appScope))return;
+        if(sensitive()||active||awaiting||semanticBusy||raw.isEmpty()||!currentScope().equals(appScope))return;
         String t=editingPreview?preview.getText().toString():(rawMode?raw:corrected(""));
         InputConnection ic=getCurrentInputConnection();if(ic==null||t.isEmpty())return;
         String prefix="";

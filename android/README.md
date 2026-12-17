@@ -30,3 +30,13 @@ Dictate → stop → inspect raw/corrected preview → tap edit (optional) → i
 ## Build
 
 JDK 17; Android SDK 35; Gradle 8.9. Run `gradle -p android :app:assembleRelease`. CI compiles and runs Java tests then builds unsigned release + debug test APK. Sign the release with the same owner-controlled private key; never commit signing secrets. Public CI receives no signing keys.
+
+## Experimental branch morin-keyboard-local-model (0.3.0-experimental)
+
+This branch adds an optional native ARM64 CPU-only llama.cpp GGUF inference runtime. It does **not** replace the verified 0.2.0 branch. The pinned upstream revision is `26c4f74c721af944961d61e71f27a9ad41021027`; see official Android build docs: https://github.com/ggml-org/llama.cpp/blob/master/docs/android.md. CI fetches it to `android/external/llama.cpp`; local developers must clone and check out that exact revision there. Native build requires NDK 27.2.12479018 and CMake 3.22.1 as well as the existing Android SDK. Keep upstream license in packaged assets. The APK does not include model weights.
+
+Setup imports a user-selected local GGUF file, up to 1,900 MiB, into private no-backup storage. No download is initiated by the application. Use a trusted, licensed, compatible model. A promising Hebrew-specific model is DictaLM 3.0 1.7B Instruct (https://huggingface.co/dicta-il/DictaLM-3.0-1.7B-Instruct); community GGUF conversion: https://huggingface.co/Aminadaven/DictaLM-3.0-1.7B-Instruct-GGUF. This conversion has not been tested here and is not bundled. Extra disk space is needed to import a copy.
+
+After importing the model, dictate and tap AI in the preview. The separate private Android service process performs native inference only on the active requested draft. Requests are bounded to 1,000 characters, 1,536 context tokens, 384 generated tokens, 45-second native limit and available-memory preflight. User may cancel; focus/field changes lose pending drafts and cancel requests. The regular correction remains a fallback on failure. Candidate output must pass a conservative edit-distance/number preservation guard and is never inserted without approval. No raw audio, networking or passive capture. Native process/OOM, actual model compatibility, Hebrew accuracy, performance, memory use and cancellation are not yet verified on a real phone.
+
+This is an experimental integration, not a completed semantic feature: a real loaded Hebrew GGUF inference test and on-device UX tests are required before promoting it to primary release. The statistical and rule-only 0.2.0 remains the recommended installed version meanwhile.
