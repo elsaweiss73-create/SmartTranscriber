@@ -29,6 +29,22 @@ public final class SemanticGuard {
         if(prev[b.length]>Math.max(1,(int)Math.ceil(a.length*.30)))return null;
         // Numeric values must remain identical and in order.
         if(!numbers(original).equals(numbers(out)))return null;
+        // In Hebrew/mixed dictation, do not introduce, translate or remove Latin words.
+        // Preserve explicit negation: an uncertain edit is worse than no edit.
+        if(original.matches("(?s).*\\p{IsHebrew}.*")&&!latin(original).equals(latin(out)))return null;
+        if(!negations(original).equals(negations(out)))return null;
+        return out;
+    }
+    private static List<String> latin(String s){
+        List<String> out=new ArrayList<>();
+        java.util.regex.Matcher m=java.util.regex.Pattern.compile("[A-Za-z]+").matcher(s);
+        while(m.find())out.add(m.group().toLowerCase(Locale.ROOT));
+        return out;
+    }
+    private static List<String> negations(String s){
+        List<String> out=new ArrayList<>();
+        for(String w:CorrectionEngine.wordsOnly(s).toLowerCase(Locale.ROOT).split(" +"))
+            if(Arrays.asList("לא","אין","בלי","אל","not","no","never","without").contains(base(w)))out.add(base(w));
         return out;
     }
     private static List<String> numbers(String s){

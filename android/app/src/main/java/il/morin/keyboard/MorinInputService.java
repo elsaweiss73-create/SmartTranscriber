@@ -235,11 +235,11 @@ public final class MorinInputService extends InputMethodService {
         if(!personalAllowed()||active||awaiting||editingPreview||raw.isEmpty()){
             setStatus("AI זמין רק בתצוגת הכתבה רגילה לפני עריכה");return;
         }
-        if(!SemanticModelFile.available(this)){setStatus("ייבא מודל GGUF בהגדרות Morin תחילה");return;}
+        if(!SemanticModelFile.available(this)){setStatus("התקן את המודל המומלץ בהגדרות Morin תחילה");return;}
         String text=corrected("");
-        if(text.length()>1000){setStatus("AI מקומי ניסיוני מוגבל ל-1,000 תווים בהכתבה");return;}
+        if(text.length()>1000){setStatus("AI מקומי מוגבל ל-1,000 תווים בהכתבה");return;}
         long generation=editorGeneration;String source=raw;
-        semanticBusy=true;rawMode=false;setStatus("AI מקומי מעבד… לחץ AI לביטול");
+        semanticBusy=true;rawMode=false;setStatus("AI מקומי מעבד… אפשר להכניס את התיקון הרגיל מיד");
         String hint=context.length()>600?context.substring(context.length()-600):context;
         semantic.correct(text,hint,(value,status)->{
             semanticBusy=false;
@@ -248,9 +248,14 @@ public final class MorinInputService extends InputMethodService {
             setStatus(status);
         });
     }
+    private void maybeAutoSemantic(){
+        if(!semanticBusy&&!active&&!awaiting&&!raw.isEmpty()&&personalAllowed()
+                &&store.prefs.getBoolean("semantic_auto",true)&&SemanticModelFile.available(this))semanticCorrect();
+    }
     private void cancelSemantic(){if(semantic!=null)semantic.cancel();semanticBusy=false;semanticResult="";}
     private void beginPreviewEdit(){
-        if(active||awaiting||semanticBusy||preview==null||raw.isEmpty()||editingPreview)return;
+        if(active||awaiting||preview==null||raw.isEmpty()||editingPreview)return;
+        if(semanticBusy){semantic.cancel();semanticBusy=false;}
         editBase=preview.getText().toString();editingPreview=true;
         previewCursor=preview.length();preview.setCursorVisible(true);preview.setSelection(previewCursor);
         setStatus("עריכה: גע בטקסט להזזת הסמן, תקן במקלדת ולחץ הכנס");
@@ -346,7 +351,7 @@ public final class MorinInputService extends InputMethodService {
                         long expected=editorGeneration;
                         setStatus("אפשר להמשיך לדבר…");
                         handler.postDelayed(()->{if(active&&expected==editorGeneration)startRecognizer(fallbackTried);},220);
-                    }else{active=false;setStatus(raw.isEmpty()?"לא זוהה טקסט":"בדוק את התמלול והכנס אותו");}
+                    }else{active=false;setStatus(raw.isEmpty()?"לא זוהה טקסט":"בדוק את התמלול והכנס אותו");maybeAutoSemantic();}
                     updateControls();
                 }
                 @Override public void onPartialResults(Bundle data){
@@ -421,7 +426,7 @@ public final class MorinInputService extends InputMethodService {
                 if(!lastPartial.isEmpty())appendFinal(lastPartial,lastPartial);
                 awaiting=false;destroyRecognizer();recognitionGeneration++;setStatus("תוצאה חלקית — מומלץ לבדוק");refreshPreview("");
             }},3500);
-        }else{awaiting=false;setStatus("בדוק את התמלול והכנס אותו");refreshPreview("");}
+        }else{awaiting=false;setStatus("בדוק את התמלול והכנס אותו");refreshPreview("");maybeAutoSemantic();}
     }
     private void destroyRecognizer(){if(speech!=null){try{speech.destroy();}catch(RuntimeException ignored){}speech=null;}}
     private void cancelRecognition(boolean discard){
@@ -433,7 +438,8 @@ public final class MorinInputService extends InputMethodService {
     private void clearPreview(){cancelSemantic();raw="";formatted="";lastPartial="";context="";appScope="";rawMode=false;pauses.clear();editingPreview=false;editBase="";previewCursor=0;
         if(preview!=null){preview.setCursorVisible(false);preview.setText("");preview.setVisibility(View.GONE);}updateControls();}
     private void insertPreview(){
-        if(sensitive()||active||awaiting||semanticBusy||raw.isEmpty()||!currentScope().equals(appScope))return;
+        if(sensitive()||active||awaiting||raw.isEmpty()||!currentScope().equals(appScope))return;
+        if(semanticBusy){semantic.cancel();semanticBusy=false;}
         String t=editingPreview?preview.getText().toString():(rawMode?raw:corrected(""));
         InputConnection ic=getCurrentInputConnection();if(ic==null||t.isEmpty())return;
         String prefix="";

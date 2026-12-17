@@ -26,10 +26,11 @@ jobs:
       - name: Run local correction tests
         run: |
           mkdir -p /tmp/morin-tests
-          javac --release 17 -d /tmp/morin-tests android/app/src/main/java/il/morin/keyboard/CorrectionEngine.java android/app/src/main/java/il/morin/keyboard/AdaptiveModel.java android/tests/CorrectionEngineTest.java android/tests/AdaptiveModelTest.java android/app/src/main/java/il/morin/keyboard/SemanticGuard.java android/tests/SemanticGuardTest.java
+          javac --release 17 -d /tmp/morin-tests android/app/src/main/java/il/morin/keyboard/CorrectionEngine.java android/app/src/main/java/il/morin/keyboard/AdaptiveModel.java android/tests/CorrectionEngineTest.java android/tests/AdaptiveModelTest.java android/app/src/main/java/il/morin/keyboard/SemanticGuard.java android/tests/SemanticGuardTest.java android/app/src/main/java/il/morin/keyboard/ModelCatalog.java android/app/src/main/java/il/morin/keyboard/ModelVerifier.java android/tests/ModelInstallTest.java
           java -cp /tmp/morin-tests il.morin.keyboard.CorrectionEngineTest
           java -cp /tmp/morin-tests il.morin.keyboard.AdaptiveModelTest
           java -cp /tmp/morin-tests il.morin.keyboard.SemanticGuardTest
+          java -cp /tmp/morin-tests il.morin.keyboard.ModelInstallTest
       - name: Fetch pinned offline runtime (no model weights)
         uses: actions/checkout@v4
         with:
@@ -44,10 +45,10 @@ jobs:
       - name: Stage APKs and signing tools
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/release/app-release-unsigned.apk dist/Morin-Keyboard-0.3.0-experimental-release-unsigned.apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Morin-Keyboard-0.3.0-experimental-test.apk
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk dist/Morin-Keyboard-0.4.0-model-install-release-unsigned.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/Morin-Keyboard-0.4.0-model-install-test.apk
           cp "$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" dist/apksigner.jar
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose dist/Morin-Keyboard-0.3.0-experimental-test.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose dist/Morin-Keyboard-0.4.0-model-install-test.apk
           sha256sum dist/*.apk > dist/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:

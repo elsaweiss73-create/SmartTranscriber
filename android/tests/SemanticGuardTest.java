@@ -12,6 +12,10 @@ public class SemanticGuardTest {
         eq(SemanticGuard.validate("שלום מורין","<think>internal</think>שלום מוֹרִין"),"שלום מוֹרִין");
         eq(SemanticGuard.validate("שלום מורין","<think>incomplete"),null);
         eq(SemanticGuard.validate("שלום מורין","```שלום מורין```"),null);
-        System.out.println("9 semantic-output guard checks passed");
+        eq(SemanticGuard.validate("מה שלומך היום","מה שלומך today?"),null);
+        eq(SemanticGuard.validate("אני לא רוצה ללכת","אני רוצה ללכת"),null);
+        eq(SemanticGuard.validate("פתחי את GitHub","פתחי את GitLab"),null);
+        eq(SemanticGuard.validate("פתחי את GitHub","פתחי את GitHub."),"פתחי את GitHub.");
+        System.out.println("13 semantic-output guard checks passed");
     }
 }

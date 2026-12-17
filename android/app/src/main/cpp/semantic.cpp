@@ -50,17 +50,17 @@ extern "C" JNIEXPORT jbyteArray JNICALL Java_il_morin_keyboard_LocalSemanticServ
         std::unique_ptr<llama_model,decltype(&llama_model_free)> model(llama_model_load_from_file(path.c_str(),mp),llama_model_free);
         if(!model||abort_run(&run)||llama_model_has_encoder(model.get()))return nullptr;
         auto *vocab=llama_model_get_vocab(model.get());
-        const char *templ=llama_model_chat_template(model.get(),nullptr);
-        if(!templ)return nullptr; // only models with an understood, embedded chat template
-        llama_chat_message messages[]={{"system",system.c_str()},{"user",text.c_str()}};
-        std::vector<char> prompt(8192);
-        int n=llama_chat_apply_template(templ,messages,2,true,prompt.data(),prompt.size());
-        if(n<=0||n>16384)return nullptr;
-        if(n>static_cast<int>(prompt.size())){
-            prompt.resize(n+1);
-            n=llama_chat_apply_template(templ,messages,2,true,prompt.data(),prompt.size());
-            if(n<=0||static_cast<size_t>(n)>=prompt.size())return nullptr;
-        }
+        // The two pinned model families use a ChatML single-turn prompt.
+        // Dicta's full Jinja template is not recognized by the legacy C API.
+        // Restrict to the catalog filenames and reject embedded control markers.
+        const bool dicta=path.find("dictalm-hebrew.gguf")!=std::string::npos;
+        const bool qwen=path.find("qwen-light.gguf")!=std::string::npos;
+        if((!dicta&&!qwen)||system.find("<|")!=std::string::npos||text.find("<|")!=std::string::npos)return nullptr;
+        std::string prompt="<|im_start|>system\n"+system+"<|im_end|>\n<|im_start|>user\n"+text;
+        prompt+="<|im_end|>\n<|im_start|>assistant\n";
+        // Qwen3's documented non-thinking format; Dicta Instruct does not need it.
+        if(qwen)prompt+="<think>\n\n</think>\n\n";
+        const int n=static_cast<int>(prompt.size());
         std::vector<llama_token> tokens(1000);
         const int count=llama_tokenize(vocab,prompt.data(),n,tokens.data(),tokens.size(),true,true);
         if(count<=0||count>1000)return nullptr;

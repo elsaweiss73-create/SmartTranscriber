@@ -5,6 +5,8 @@ import android.app.*;
 import android.content.*;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 import android.view.*;
 import android.view.inputmethod.InputMethodManager;
@@ -14,6 +16,10 @@ public final class SetupActivity extends Activity {
     private PersonalStore store;
     private AdaptiveMemory memory;
     private TextView count, memoryCount, semanticStatus;
+    private ModelInstaller installer;
+    private Button installButton,cancelButton;
+    private final Handler modelHandler=new Handler(Looper.getMainLooper());
+    private final Runnable refreshTask=new Runnable(){public void run(){refreshSemantic();modelHandler.postDelayed(this,1000);}};
     private int dp(float x){return (int)(x*getResources().getDisplayMetrics().density+.5f);}
     private TextView text(String t,int size){TextView v=new TextView(this);v.setText(t);v.setTextSize(size);v.setPadding(0,dp(6),0,dp(6));return v;}
     private Button button(String t,Runnable run){Button b=new Button(this);b.setText(t);b.setAllCaps(false);b.setOnClickListener(v->run.run());return b;}
@@ -22,11 +28,11 @@ public final class SetupActivity extends Activity {
         s.setOnCheckedChangeListener((v,b)->store.prefs.edit().putBoolean(key,b).apply());root.addView(s);
     }
     @Override public void onCreate(Bundle state){
-        super.onCreate(state);store=PersonalStore.get(this);memory=AdaptiveMemory.get(this);
+        super.onCreate(state);store=PersonalStore.get(this);memory=AdaptiveMemory.get(this);installer=new ModelInstaller(this);
         ScrollView scroll=new ScrollView(this);LinearLayout root=new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);root.setPadding(dp(22),dp(22),dp(22),dp(22));
         root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);scroll.addView(root);setContentView(scroll);
-        TextView title=text("Morin Keyboard AI — ניסוי נפרד",28);title.setTextColor(0xff176b65);root.addView(title);
+        TextView title=text("Morin Keyboard AI — התקנת מודל אוטומטית",28);title.setTextColor(0xff176b65);root.addView(title);
         root.addView(text("הפעל את המקלדת והתחל להכתיב בכל אפליקציה.",17));
         root.addView(button("1. הפעלת המקלדת",()->startActivity(new Intent(Settings.ACTION_INPUT_METHOD_SETTINGS))));
         root.addView(button("2. בחירת Morin Keyboard",()->((InputMethodManager)getSystemService(INPUT_METHOD_SERVICE)).showInputMethodPicker()));
@@ -36,7 +42,7 @@ public final class SetupActivity extends Activity {
             else Toast.makeText(this,"המיקרופון כבר מאושר",Toast.LENGTH_SHORT).show();
         }));
         root.addView(text("הכתבה ופרטיות",21));
-        root.addView(text("ההכתבה מופעלת רק בלחיצה על המיקרופון ונעצרת במעבר אפליקציה או שדה. אין שרת של Morin, אין API בתשלום ואין הרשאת אינטרנט במקלדת. זיהוי הקול המקומי תלוי במנוע ובשפות המותקנות במכשיר. אם תאפשר את מנוע המערכת, הוא עשוי לעבד קול בענן לפי הגדרותיו.",14));
+        root.addView(text("ההכתבה מופעלת רק בלחיצה על המיקרופון ונעצרת במעבר אפליקציה או שדה. אין שרת של Morin ואין API בתשלום. הרשאת האינטרנט משמשת רק להורדה חד־פעמית של קובץ מודל פומבי דרך מנהל ההורדות של Android; טקסט, הכתבות והקשר אינם נשלחים. זיהוי הקול המקומי תלוי במנוע ובשפות המותקנות במכשיר. אם תאפשר את מנוע המערכת, הוא עשוי לעבד קול בענן לפי הגדרותיו.",14));
         toggle(root,"אפשר מנוע דיבור של המערכת כשאין זיהוי מקומי","system_speech",false);
         toggle(root,"השתמש בטקסט של שדה העריכה הנוכחי לתיקון מקומי","field_context",true);
         toggle(root,"פיסוק חכם והפסקות","punctuation",true);
@@ -51,17 +57,15 @@ public final class SetupActivity extends Activity {
             .setNegativeButton("ביטול",null).setPositiveButton("מחק",(d,w)->{
                 memory.clear(()->runOnUiThread(this::refreshMemory));refreshMemory();
             }).show()));
-        root.addView(text("מודל שפה מקומי — ניסוי",21));
-        root.addView(text("אפשר לייבא קובץ GGUF תואם (ARM64, עד כ-1.8GB). המודל לא נכלל ב-APK, לא נשלח לשרת ולא נבחר אוטומטית. מומלץ לבדוק תאימות ורישיון לפני ייבוא. תיקון AI בשדה רגיל מופעל רק בלחיצה ונשאר בטיוטה לבדיקה; אם הזיכרון או המודל לא מתאימים, נשאר התיקון הרגיל.",14));
-        semanticStatus=text("",14);root.addView(semanticStatus);refreshSemantic();
-        root.addView(button("בחר קובץ GGUF",()->{
-            Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.addCategory(Intent.CATEGORY_OPENABLE);
-            startActivityForResult(i,51);
-        }));
-        root.addView(button("הסר מודל GGUF",()->new AlertDialog.Builder(this).setMessage("להסיר את עותק המודל המקומי?")
-            .setNegativeButton("ביטול",null).setPositiveButton("הסר",(d,w)->SemanticModelFile.delete(this,message->runOnUiThread(()->{
-                refreshSemantic();Toast.makeText(this,message,Toast.LENGTH_SHORT).show();
-            }))).show()));
+        root.addView(text("מודל שפה מקומי",21));
+        root.addView(text("Morin בוחרת את המודל לפי יכולת המכשיר ומתקינה אותו בלחיצה אחת. הקובץ מזוהה מראש ומאומת עם SHA‑256 לפני התקנה. לאחר מכן התיקון מתבצע מקומית, ללא חיבור וללא דמי שימוש.",14));
+        semanticStatus=text("",14);root.addView(semanticStatus);
+        installButton=button("התקן מודל מומלץ",this::confirmInstall);root.addView(installButton);
+        cancelButton=button("בטל הורדה",()->{installer.cancel();refreshSemantic();});root.addView(cancelButton);
+        toggle(root,"הפעל תיקון AI אוטומטי לאחר הכתבה","semantic_auto",true);
+        root.addView(button("הסר מודל מקומי",()->new AlertDialog.Builder(this).setMessage("להסיר את המודל שהותקן במכשיר? זיכרון הלמידה לא יימחק.")
+            .setNegativeButton("ביטול",null).setPositiveButton("הסר",(d,w)->{installer.removeInstalled();refreshSemantic();}).show()));
+        refreshSemantic();
         root.addView(text("מילון אישי",21));
         count=text("",14);root.addView(count);refreshCount();
         EditText wrong=new EditText(this);wrong.setHint("כפי שתומלל");root.addView(wrong);
@@ -76,20 +80,36 @@ public final class SetupActivity extends Activity {
                 .setMessage("למחוק את כל התיקונים שנלמדו?").setNegativeButton("ביטול",null)
                 .setPositiveButton("מחק",(d,w)->{store.clear();refreshCount();}).show()));
         root.addView(text("במקלדת: הכתבה → בדוק מקור או תיקון → ערוך לפי הצורך באמצעות מקשי המקלדת → הכנס. כשהלמידה פעילה, תיקונים בעריכה לפני ההכנסה נלמדים אוטומטית. לתיקון לאחר הכנסה, סמן את המשפט המתוקן ולחץ למד. כפתור פרטי משבית למידה, הקשר ומנוע דיבור בענן.",14));
-        root.addView(text("גרסת ניסוי 0.3.0 — מנוע GGUF ניסיוני • עברית ואנגלית",13));
+        root.addView(text("גרסת 0.4.0 — התקנת מודל אוטומטית • עברית ואנגלית",13));
     }
-    @Override protected void onResume(){super.onResume();if(count!=null)refreshCount();refreshMemory();refreshSemantic();}
+    @Override protected void onResume(){
+        super.onResume();if(count!=null)refreshCount();refreshMemory();
+        modelHandler.removeCallbacks(refreshTask);modelHandler.post(refreshTask);
+    }
+    @Override protected void onPause(){modelHandler.removeCallbacks(refreshTask);super.onPause();}
     private void refreshSemantic(){
-        if(semanticStatus!=null)semanticStatus.setText(SemanticModelFile.available(this)?
-            "קובץ GGUF קיים במכשיר — טרם נבדקה תאימות":"לא יובא מודל GGUF");
+        if(semanticStatus==null||installer==null)return;
+        boolean busy=installer.busy();
+        String status=installer.status();
+        ModelCatalog.Candidate recommended=installer.recommended(),installed=SemanticModelFile.installed(this);
+        if(!busy&&installed==null&&recommended!=null)status+="\nמומלץ: "+recommended.name+" • "+ModelInstaller.human(recommended.bytes);
+        semanticStatus.setText(status);
+        installButton.setEnabled(!busy&&recommended!=null&&installed!=recommended);
+        cancelButton.setVisibility(busy?View.VISIBLE:View.GONE);
     }
-    @Override protected void onActivityResult(int requestCode,int resultCode,Intent data){
-        super.onActivityResult(requestCode,resultCode,data);
-        if(requestCode!=51||resultCode!=RESULT_OK||data==null||data.getData()==null)return;
-        semanticStatus.setText("מייבא קובץ למכשיר…");
-        SemanticModelFile.importFile(this,data.getData(),message->runOnUiThread(()->{
-            refreshSemantic();Toast.makeText(this,message,Toast.LENGTH_LONG).show();
-        }));
+    private void confirmInstall(){
+        ModelCatalog.Candidate c=installer.recommended();
+        if(c==null){Toast.makeText(this,"אין די זיכרון או שטח אחסון פנוי",Toast.LENGTH_LONG).show();return;}
+        new AlertDialog.Builder(this).setTitle("התקנת המודל שבחרה Morin")
+            .setMessage(c.name+"\nהורדה חד־פעמית של "+ModelInstaller.human(c.bytes)+". מומלץ Wi‑Fi כדי לא לצרוך חבילת גלישה. אין תשלום על השירות.")
+            .setPositiveButton("Wi‑Fi בלבד",(d,w)->startInstall(false))
+            .setNeutralButton("גם נתונים סלולריים",(d,w)->new AlertDialog.Builder(this)
+                .setMessage("הורדה של "+ModelInstaller.human(c.bytes)+" עשויה לצרוך חבילת גלישה. לאשר?")
+                .setNegativeButton("ביטול",null).setPositiveButton("אשר",(dialog,which)->startInstall(true)).show())
+            .setNegativeButton("ביטול",null).show();
+    }
+    private void startInstall(boolean mobile){
+        Toast.makeText(this,installer.start(mobile),Toast.LENGTH_LONG).show();refreshSemantic();
     }
     private void refreshMemory(){if(memoryCount!=null)memoryCount.setText(memory.status());}
     private void refreshCount(){int n=store.count();count.setText(n<0?"המילון המוצפן אינו זמין":n+" תיקונים אישיים נשמרו");}
