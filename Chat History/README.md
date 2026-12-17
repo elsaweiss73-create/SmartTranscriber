@@ -20,3 +20,5 @@ Read the latest dated development notes and android/README.md before changing th
 - [Hybrid local and remote inference proposal](2026-12-17%20-%20Hybrid%20local%20and%20remote%20inference%20proposal.html): optional server fallback after real-device measurements; consent and cost limits, no deployment yet.
 
 - [Flagship Android and iOS compatibility](2026-12-17%20-%20Flagship%20Android%20and%20iOS%20compatibility.html): hardware comparison, CPU-only current runtime, larger model/accelerator and native iOS possibilities; no physical benchmarks yet.
+
+- [Flagship throughput and Google ASR regression](2026-12-17%20-%20Flagship%20throughput%20and%20Google%20ASR%20regression.html): external model throughput, estimated latency and concrete context/repetition regression cases; no physical benchmark or code change.
