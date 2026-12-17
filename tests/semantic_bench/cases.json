@@ -1,0 +1,16 @@
+[
+  {"id":"punct-question","input":"מה שלומך היום","context":"","expected":["מה שלומך היום?"],"category":"punctuation"},
+  {"id":"punct-statement","input":"אני יוצא עכשיו אחזור בערב","context":"","expected":["אני יוצא עכשיו. אחזור בערב.","אני יוצא עכשיו, אחזור בערב."],"category":"punctuation"},
+  {"id":"name-context","input":"מורים תני לי תשובה","context":"זו שיחה עם העוזרת מורין.","expected":["מורין, תני לי תשובה.","מורין תני לי תשובה."],"category":"context"},
+  {"id":"name-no-change","input":"מורים הגיעו לבית הספר","context":"דיון על צוות ההוראה.","expected":["מורים הגיעו לבית הספר.","מורים הגיעו לבית הספר"],"category":"preserve"},
+  {"id":"custom-term","input":"תפתחי לי תאורן חדש","context":"המונח שהגדרנו הוא תאורון, במקום prompt.","expected":["תפתחי לי תאורון חדש.","תפתחי לי תאורון חדש"],"category":"context"},
+  {"id":"entity-preserve","input":"שלחי את הקובץ לדניאל ולמיכל","context":"","expected":["שלחי את הקובץ לדניאל ולמיכל.","שלחי את הקובץ לדניאל ולמיכל"],"category":"preserve"},
+  {"id":"numbers","input":"המחיר הוא 120 שקל ועוד 25 שקל למשלוח","context":"","expected":["המחיר הוא 120 שקל ועוד 25 שקל למשלוח.","המחיר הוא 120 שקל ועוד 25 שקל למשלוח"],"category":"preserve"},
+  {"id":"ambiguity","input":"אני רוצה לפתוח חלון","context":"","expected":["אני רוצה לפתוח חלון.","אני רוצה לפתוח חלון"],"category":"preserve"},
+  {"id":"self-correction","input":"ניפגש ביום שני לא סליחה ביום שלישי","context":"","expected":["ניפגש ביום שלישי.","ניפגש ביום שלישי"],"category":"self-correction"},
+  {"id":"self-correction-negation","input":"אני לא רוצה לשנות את התאריך","context":"","expected":["אני לא רוצה לשנות את התאריך.","אני לא רוצה לשנות את התאריך"],"category":"preserve"},
+  {"id":"code-switch","input":"פתחי את GitHub ותבדקי את ה commit","context":"שיחת פיתוח תוכנה.","expected":["פתחי את GitHub ותבדקי את ה-commit.","פתחי את GitHub ותבדקי את ה-commit","פתחי את GitHub ותבדקי את ה commit."],"category":"mixed"},
+  {"id":"niqqud-meaning","input":"הילד ספר את הכוכבים","context":"המילה ספר משמשת כאן כפעולה: מנה.","expected":["הילד ספר את הכוכבים.","הילד סָפַר את הכוכבים."],"category":"context"},
+  {"id":"preserve-quotation","input":"הוא אמר לא סליחה זה לא מה שאמרתי","context":"הדובר מצטט אדם אחר.","expected":["הוא אמר: לא, סליחה, זה לא מה שאמרתי.","הוא אמר: לא סליחה, זה לא מה שאמרתי."],"category":"preserve"},
+  {"id":"english","input":"please check if the build has finished","context":"","expected":["Please check if the build has finished.","Please check if the build has finished"],"category":"punctuation"}
+]
