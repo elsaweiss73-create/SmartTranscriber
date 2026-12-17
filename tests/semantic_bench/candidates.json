@@ -1,0 +1,22 @@
+[
+  {
+    "id":"dictalm-hebrew",
+    "name":"DictaLM 3.0 1.7B Instruct Q4_K_M",
+    "repo":"EMD123/DictaLM-3.0-1.7B-Instruct-Q4_K_M-GGUF",
+    "revision":"2f41ecf9bdeb2d75ff4dd85266970402c59c14d8",
+    "file":"dictalm-3.0-1.7b-instruct-q4_k_m.gguf",
+    "sha256":"68998faec0aee53a93ba116dd0a89e9857092a3e693578aff52502148a3d6707",
+    "license":"Apache-2.0",
+    "base":"dicta-il/DictaLM-3.0-1.7B-Instruct"
+  },
+  {
+    "id":"qwen-light",
+    "name":"Qwen3 0.6B Q4_0",
+    "repo":"ggml-org/Qwen3-0.6B-GGUF",
+    "revision":"afe8ad3577aa22500b3cd1c880f153b3b0e1cae8",
+    "file":"Qwen3-0.6B-Q4_0.gguf",
+    "sha256":"da2572f16c06133561ce56accaa822216f2391ef4d37fba427801cd6736417d4",
+    "license":"Apache-2.0",
+    "base":"Qwen/Qwen3-0.6B"
+  }
+]

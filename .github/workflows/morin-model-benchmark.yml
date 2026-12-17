@@ -1,0 +1,39 @@
+name: Morin local model benchmark
+on:
+  push:
+    branches: [morin-keyboard-local-model]
+    paths: ['tests/semantic_bench/host/**', 'tests/semantic_bench/candidates.json', 'tests/semantic_bench/run_host.py', '.github/workflows/morin-model-benchmark.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Fetch pinned runtime
+        uses: actions/checkout@v4
+        with:
+          repository: ggml-org/llama.cpp
+          ref: 26c4f74c721af944961d61e71f27a9ad41021027
+          path: android/external/llama.cpp
+          persist-credentials: false
+      - name: Compile host JNI
+        run: |
+          cmake -S android/app/src/main/cpp -B /tmp/morin-host -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/morin-host --target morin_semantic --parallel 4
+          mkdir -p /tmp/morin-java
+          javac --release 17 -encoding UTF-8 -d /tmp/morin-java android/app/src/main/java/il/morin/keyboard/{CorrectionEngine,SemanticGuard}.java tests/semantic_bench/host/LocalSemanticService.java
+      - name: Test actual models
+        run: python3 tests/semantic_bench/run_host.py /tmp/morin-java /tmp/morin-host/libmorin_semantic.so
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: morin-model-benchmark
+          path: benchmark-output/
+          retention-days: 14

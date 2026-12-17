@@ -20,3 +20,8 @@ endif()
 add_subdirectory("${LLAMA_CPP_DIR}" llama-build EXCLUDE_FROM_ALL)
 add_library(morin_semantic SHARED semantic.cpp)
 target_link_libraries(morin_semantic PRIVATE llama)
+
+if(NOT ANDROID)
+    find_package(JNI REQUIRED)
+    target_include_directories(morin_semantic PRIVATE ${JNI_INCLUDE_DIRS})
+endif()
