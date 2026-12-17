@@ -34,3 +34,5 @@ Read the latest dated development notes and android/README.md before changing th
 - [OpenRouter cloud-first proposal and synthetic benchmark](2026-12-17%20-%20OpenRouter%20cloud-first%20benchmark.html): user directs remote semantic inference as primary on weak devices; free candidates Gemma 4 31B and Nemotron 3.5 Lightning; 48-call comparison prepared, 5 offline unit checks passed; live key/results and app changes pending.
 
   - CI [50082810031](https://github.com/elsaweiss73-create/SmartTranscriber/actions/runs/50082810031): 5 unit tests passed; live step stopped before inference because `OPENROUTER_API_KEY` Actions secret is missing. No live model score or charge.
+
+- [OpenRouter key setup and copyable links](2026-12-17%20-%20OpenRouter%20key%20setup%20and%20copyable%20links.html): step-by-step free account key creation; GitHub encrypted Actions secret, no public key in code; user prefers copy buttons for links. No key received, no live test yet.
