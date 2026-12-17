@@ -6,9 +6,39 @@ Date: 2026-12-17 (Asia/Jerusalem). Repository: SmartTranscriber, branch `morin-k
 
 **Avi:** האם מבחינת פיתוח חסר משהו כי אמרת שזה גרסה אלפא ועדיין אין לה את כל ההיסטוריה אין לי בעיה עם הזמן יהיה לה היסטוריה בהקשר אם פיתחת את זה בצורה סגורה
 
+**Morin (progress):** אני אבדוק מה באמת הושלם בגרסת האלפא, ואפריד בין היסטוריה שצריכה להצטבר בשימוש לבין פיתוח שעדיין חסר.
+
 **Morin:** אבי, בדקתי עכשיו את קוד המקור של Morin Keyboard 0.1.0. התשובה הכנה היא שעדיין נדרש פיתוח. לא מדובר רק בזמן הדרוש לצבירת היסטוריה.
 
-המקלדת העצמאית בעברית ובאנגלית, ההכתבה הקולית, המילון האישי המוצפן ופעולה ללא API בתשלום מומשו. פיסוק, תיקון לפי הקשר וניקוד חלקיים. חסרים למידה אוטומטית מתיקונים, זיכרון היסטורי מצטבר ומודל שפה מקומי להבנת משמעות המשפט. בגרסה הראשונה הלמידה ידנית בלחיצה על למד, עם מגבלה של 500 תיקונים. המטרה היא למידה מתמשכת, הבנת הקשר, הבחנה בין טעות לביטוי מכוון, שימור הלמידה בשדרוג והיעדר עלויות. סיום הפיתוח הוא כאשר המקלדת יכולה להמשיך ללמוד ולהשתפר בלי לשנות קוד בכל פעם שהיא נתקלת בטעות חדשה. עדיין לא הגענו לשם.
+### מה כבר פותח ומה חסר
+
+| יכולת | מצב |
+|---|---|
+| מקלדת עצמאית בעברית ובאנגלית | מומש |
+| הכתבה קולית | מומש |
+| מילון אישי מוצפן | מומש |
+| פעולה ללא API בתשלום | מומש |
+| פיסוק אוטומטי | חלקי |
+| תיקון טעויות לפי הקשר | חלקי |
+| ניקוד אוטומטי בעברית | חלקי |
+| למידה אוטומטית מתיקונים | חסר |
+| זיכרון היסטורי מצטבר | חסר |
+| מודל שפה מקומי להבנת משמעות המשפט | חסר |
+
+כרגע המקלדת לומדת תיקונים רק כאשר אתה מסמן אותם ולוחץ על כפתור **למד**. בנוסף, קיימת מגבלה של 500 תיקונים במילון האישי.
+
+לדעתי, המוצר שאליו התכוונו צריך:
+
+- ללמוד אוטומטית מהתיקונים שלך לאורך השימוש.
+- לצבור זיכרון והקשרים באופן מתמשך ומוצפן במכשיר.
+- להבחין בין טעות תמלול לבין ביטוי מכוון שלך.
+- להבין משפטים שלמים ולא להסתמך רק על מילון וכללי החלפה.
+- לשמר את כל מה שלמד בעת שדרוג גרסה.
+- לפעול ללא עלויות שימוש.
+
+**מבחינתי, סיום הפיתוח הוא הרגע שבו המקלדת יכולה להמשיך ללמוד ולהשתפר בעצמה, בלי שנצטרך לשנות את הקוד בכל פעם שהיא נתקלת בטעות חדשה.**
+
+אנחנו עדיין לא בנקודה הזאת. הייתי ממשיכה בפיתוח לפני שנגדיר אותה כגרסה מלאה.
 
 **Avi:** אז תמשיכי ואל תפסיקי - לעבוד אגב היא בשביל לסיים אם בשביל לסיים את צריכה שאני אעביר את השיחה למצב וורק בבקשה תגידי
 
@@ -56,3 +86,15 @@ Date: 2026-12-17 (Asia/Jerusalem). Repository: SmartTranscriber, branch `morin-k
 ## Next semantic-model investigation
 
 The adaptive statistical model is compact and useful now, but it is not a general Hebrew language model. A candidate Hebrew-English local pretrained model is DictaLM-3.0-1.7B-Instruct: https://huggingface.co/dicta-il/DictaLM-3.0-1.7B-Instruct (Apache-2.0). A community quantization lists an approximately 1.05–1.11 GB 4-bit GGUF: https://huggingface.co/Aminadaven/DictaLM-3.0-1.7B-Instruct-GGUF. Official Android runtime reference: https://github.com/ggml-org/llama.cpp/blob/master/docs/android.md. These are candidates, not embedded, tested, or certified compatible with the user's phone. Assess RAM, storage, cold start, latency, battery and Hebrew correction accuracy before selecting a model. Prefer a user-selected local model/file import, private storage, a strict preview-only correction workflow and a fail-safe rule/statistical fallback. Never upload dictation or add a paid inference dependency. Keep all source, model provenance/license, build notes and validation results documented in Git.
+
+## Additional user-facing progress, in chronological order
+
+- הוספתי מנגנון למידה סטטיסטי מקומי מהכתבות שאישרת, תיקונים לפי ההקשר, עריכה לפני ההכנסה ומצב פרטי. עכשיו אני בודקת שהלמידה לא מחליפה מילים בהקשרים הלא נכונים ושעדכון האפליקציה לא מוחק את המילון שכבר נוצר.
+- גרסת 0.2.0 והתיעוד נשמרו בענף הפיתוח ב-GitHub. כל 59 בדיקות הלוגיקה המקומיות עברו. אני עוברת עכשיו לבניית APK ולאימות החתימה שלו.
+- גם בדיקות ה־CI עם JDK 17 עברו, והבנייה לאנדרואיד מתבצעת כרגע. השלב הבא שאני בוחנת הוא מודל שפה מקומי בעברית שמתאים לטלפון, בלי API בתשלום ובלי תלות במקלדת אחרת.
+- 0.2.0 signed release delivered in chat (59 logic checks, successful Android CI). Features: automatic learning from approved dictation; encrypted persistent learning; context-sensitive correction; editable preview; 10,000 manual correction capacity; same certificate as prior release. Learning must be enabled once in settings.
+- ה־APK החדש נחתם ואומת מול תעודת החתימה של הגרסה הקודמת. שמרתי גם את תוצאות הבנייה והחתימה ב־Chat History. אני בודקת אפשרות להוסיף מנוע שפה עברי מקומי אמיתי כשלב הבא.
+- פיתחתי גם שכבה ניסיונית נוספת למנוע שפה מקומי שמקבל קובץ GGUF ומריץ את התיקון במכשיר עצמו. אני שומרת אותה בענף נפרד כדי לא לסכן את הגרסה החתומה שכבר זמינה לך.
+- הענף הניסיוני נשמר ב־GitHub, ו־66 בדיקות הלוגיקה עברו. מנוע ה־GGUF עדיין נבנה ב־CI; בשלב הזה הוא לא חלק מה־APK של 0.2.0. הוספתי גם AGENTS.md לשני הענפים עם הוראות להמשך עבודה ותיעוד.
+
+Experimental work: see branch `morin-keyboard-local-model` and its dated record. No paid API or hosting was purchased; no private signing materials were committed.
