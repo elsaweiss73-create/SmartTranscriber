@@ -1,0 +1,2 @@
+# Morin Keyboard development history
+Read the latest dated development notes and android/README.md before changing the project. Keep new technical conversation records, implementation decisions, versioned milestones, tests, bugs, CI links and artifact verification status in this directory. Preserve relevant user/assistant exchanges where available. Do not commit private keys, passwords, access tokens, private user data, unrelated conversations or unredacted sensitive screenshots to a Git repository; use private user-controlled storage for those.

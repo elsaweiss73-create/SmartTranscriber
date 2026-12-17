@@ -42,3 +42,17 @@ Date: 2026-12-17 (Asia/Jerusalem). Repository: SmartTranscriber, branch `morin-k
 3. Build and run tests; sign and verify the release with the existing key locally, not in the repository.
 4. Test installing directly over 0.1.0. On a physical device ensure manual dictionary preservation, learning, encrypted restart persistence, clearance, incognito, Hebrew ASR, editing, and raw/corrected preview.
 5. Continue semantic-model and language feature work; add versioned notes, tests, and limitations in this directory at each milestone.
+
+## Build and release checkpoint — 0.2.0
+
+- Source commit: `e0e026d7ab366ff91ccd5906f9204fa34bbfcdb5`.
+- CI run: https://github.com/elsaweiss73-create/SmartTranscriber/actions/runs/49948918405 — **success**, including JDK 17 correction/adaptive tests, Android release and debug builds, and artifact staging.
+- Artifact ZIP SHA-256 verified: `3f307a289432e43819a13b8dadb088f186424a8fe295b65f9b610c9a04ae764e`; CI APK checksums matched.
+- Signed release filename: `Morin-Keyboard-0.2.0-release.apk` (45,703 bytes), saved in Avi's private ChatGPT Library within the Morin keyboard project. SHA-256: `0ebe46cfa038aae1f50a78e4d49b388e33cf9a52a906688b505f09b3d27806a0`.
+- Android signature schemes v1/v2/v3 verified, and SHA-256 release certificate matches 0.1.0: `6d25bd1579cb6aef17302fc79d2dcfc251ddc612917dea06515a5633a1878f62`.
+- This validates the build and signing, not installation or actual IME behavior on Avi's device. No physical-device test has been performed.
+- Install directly over 0.1.0 (do not uninstall), enable opt-in learning in setup, and check Hebrew recognition and contextual correction. There is no paid API and no Internet permission in the APK.
+
+## Next semantic-model investigation
+
+The adaptive statistical model is compact and useful now, but it is not a general Hebrew language model. A candidate Hebrew-English local pretrained model is DictaLM-3.0-1.7B-Instruct: https://huggingface.co/dicta-il/DictaLM-3.0-1.7B-Instruct (Apache-2.0). A community quantization lists an approximately 1.05–1.11 GB 4-bit GGUF: https://huggingface.co/Aminadaven/DictaLM-3.0-1.7B-Instruct-GGUF. Official Android runtime reference: https://github.com/ggml-org/llama.cpp/blob/master/docs/android.md. These are candidates, not embedded, tested, or certified compatible with the user's phone. Assess RAM, storage, cold start, latency, battery and Hebrew correction accuracy before selecting a model. Prefer a user-selected local model/file import, private storage, a strict preview-only correction workflow and a fail-safe rule/statistical fallback. Never upload dictation or add a paid inference dependency. Keep all source, model provenance/license, build notes and validation results documented in Git.
