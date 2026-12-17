@@ -8,3 +8,9 @@ Read the latest dated development notes and android/README.md before changing th
 
 ### Latest experimental checkpoint
 - 0.3.0-experimental: separate app id `il.morin.keyboard.experimental`, source b289e3cba401833928039a454179e136d70a2e7f, verified native CI [49951045163](https://github.com/elsaweiss73-create/SmartTranscriber/actions/runs/49951045163), 68 logic checks passed. Signed `Morin-Keyboard-AI-0.3.0-experimental.apk` saved privately. The native library is included; no GGUF model weights. Real-device and model tests remain pending; consult the experimental branch's latest dated record before continuing.
+
+### 0.4.0-model-install checkpoint (model selection complete)
+
+- Latest model selection source: `d98d4ee0297de4465424cc7cdf4667466536239d`, Android CI [49972523551](https://github.com/elsaweiss73-create/SmartTranscriber/actions/runs/49972523551). CI successful; signed APK and verification recorded in the dated technical record.
+- Reproducible full hybrid benchmark: [49971772207](https://github.com/elsaweiss73-create/SmartTranscriber/actions/runs/49971772207). Actual pinned weights and host JNI engine tested: Qwen3 1.7B Q4_K_M 11/14; DictaLM 1.7B Q4_K_M 10/14; rule-only 9/14; tiny Qwen 9/14 (excluded). User no longer chooses/imports a GGUF manually; installer recommends the highest-scoring tested model fitting conservative device RAM/free-space criteria. Signed `Morin-Keyboard-AI-0.4.0-release.apk` saved privately, SHA-256 `d331260512ada4557d6db82be8e18e78439d2549086c275aad49086383ea6717`. Native phone testing remains pending.
+- Read [the technical record](2026-12-17%20-%20Model%20installation%20development.md) and [the archived technical dialogue](2026-12-17%20-%20Model%20selection%20and%20automatic%20installation.html). Earlier conversations not available in the current context are not reconstructed. All public notes contain synthetic tests and technical project decisions only. Signing secrets are never committed.
