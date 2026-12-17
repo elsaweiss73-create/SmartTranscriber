@@ -47,7 +47,7 @@ public final class LocalSemanticService extends Service {
                 String request=SemanticPrompt.request(input,contextHint);
                 byte[] out=nativeCorrect(model.getAbsolutePath().getBytes(StandardCharsets.UTF_8),system.getBytes(StandardCharsets.UTF_8),
                     request.getBytes(StandardCharsets.UTF_8),id,Math.max(1,Math.min(4,Runtime.getRuntime().availableProcessors()-1)));
-                if(out!=null)candidate=SemanticGuard.validate(input,new String(out,StandardCharsets.UTF_8));
+                if(out!=null)candidate=SemanticGuard.validateContextual(input,new String(out,StandardCharsets.UTF_8),contextHint);
             }catch(RuntimeException|LinkageError ignored){}
             busy=false;active=0;
             answer(reply,id,candidate,candidate==null?"לא התקבל תיקון מקומי בטוח בזמן שהוקצב":"תיקון AI מקומי מוכן לבדיקה");

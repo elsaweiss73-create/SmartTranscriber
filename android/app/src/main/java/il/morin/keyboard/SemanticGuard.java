@@ -35,6 +35,21 @@ public final class SemanticGuard {
         if(!negations(original).equals(negations(out)))return null;
         return out;
     }
+    public static String validateContextual(String original,String candidate,String context){
+        String out=validate(original,candidate);
+        if(out==null)return null;
+        String[] a=CorrectionEngine.wordsOnly(original).split(" +"), b=CorrectionEngine.wordsOnly(out).split(" +");
+        // Do not trust an unbounded generative rewrite in the automatic preview.
+        // Restrict word substitutions to explicit local context and equal word count.
+        if(a.length!=b.length)return null;
+        Set<String> known=new HashSet<>();
+        for(String w:CorrectionEngine.wordsOnly(context==null?"":context).split(" +"))known.add(base(w).toLowerCase(Locale.ROOT));
+        for(int i=0;i<a.length;i++){
+            String before=base(a[i]).toLowerCase(Locale.ROOT),after=base(b[i]).toLowerCase(Locale.ROOT);
+            if(!before.equals(after)&&(!known.contains(after)||after.length()<2))return null;
+        }
+        return out;
+    }
     private static List<String> latin(String s){
         List<String> out=new ArrayList<>();
         java.util.regex.Matcher m=java.util.regex.Pattern.compile("[A-Za-z]+").matcher(s);

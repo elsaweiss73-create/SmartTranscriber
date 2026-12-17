@@ -16,3 +16,12 @@ Status: pending; these checks have not been recorded as passed. Use a test field
 4. Verify cancellation, field switching, private mode, low-memory fallback, removal of model, failed/corrupted import preserving previous valid file, and number preservation. Model output should never auto-insert.
 5. Test language accuracy using diverse Hebrew text, named entities, deliberately ambiguous sentences, and punctuation/niqqud. Quantify edit accuracy and false changes. A successful build does not establish model quality.
 6. Only promote after successful build and real-device tests. Keep model optional and use safe deterministic fallback when unsupported.
+
+
+## Experimental 0.4.0 — automatic installation and inference
+
+1. Install the signed 0.4.0 over the experimental 0.3.0 only; do not uninstall stable. Confirm separate keyboard labels and app IDs. Record Android version, architecture, RAM, free storage, model recommendation and installed APK version.
+2. Tap recommended installation. Verify name and size, Wi-Fi-only default, explicit mobile-data confirmation and safe dismissal. Start download, background/close the app and reopen. Check resumable system progress and private verification. Test cancellation/retry, insufficient storage, disabled network, failed download, deletion and reinstall. Verify no unapproved model is used.
+3. Confirm success status; switch to flight mode (ensure an offline speech provider is installed/configured separately) and dictate invented short Hebrew, English and Hebrew-English mixed sentences. Record normal/AI suggestions, time to first useful result, and whether the correct result can be inserted immediately while AI is processing. Check at least twenty varied synthetic sentences, including quoted negation, numbers, names and user-specific terms.
+4. Test automatic AI toggle, explicitly start/cancel AI, app/field change during inference, removal during inference, simultaneous editing, long input, low-memory fallback, Android process restart, raw preview, explicit user approval, and private mode. Do not grant a language model access to password fields, clipboard or full conversation history without explicit consent. No draft text should be sent by the app.
+5. Record peak process memory, response latency, battery use and any crashes, plus per-case exact match and undesired word changes. Host CI is not a substitute for the intended phone. Only promote after meaningful preservation and correction accuracy, no crashes or data-loss regressions, and acceptable device performance.

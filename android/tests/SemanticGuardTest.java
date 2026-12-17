@@ -16,6 +16,11 @@ public class SemanticGuardTest {
         eq(SemanticGuard.validate("אני לא רוצה ללכת","אני רוצה ללכת"),null);
         eq(SemanticGuard.validate("פתחי את GitHub","פתחי את GitLab"),null);
         eq(SemanticGuard.validate("פתחי את GitHub","פתחי את GitHub."),"פתחי את GitHub.");
-        System.out.println("13 semantic-output guard checks passed");
+        eq(SemanticGuard.validateContextual("שלחי את הקובץ","שלח את הקובץ.",""),null);
+        eq(SemanticGuard.validateContextual("הילד ספר את הכוכבים","הילד סיפר את הכוכבים.","ספר משמש כפעולה"),null);
+        eq(SemanticGuard.validateContextual("מורים תני לי תשובה","מורין, תני לי תשובה.","השיחה עם מורין"),"מורין, תני לי תשובה.");
+        eq(SemanticGuard.validateContextual("אני רוצה ללכת","אני רוצה.",""),null);
+        eq(SemanticGuard.validateContextual("מה שלומך היום","מה שלומך היום?",""),"מה שלומך היום?");
+        System.out.println("18 semantic-output guard checks passed");
     }
 }

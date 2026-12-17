@@ -1,4 +1,6 @@
-# Morin Keyboard — Android 0.2.0
+# Morin Keyboard — Android
+
+> This file preserves the stable 0.2.0 and historical 0.3.0 documentation below. For the current experimental branch, read the 0.4.0 section at the end. Only the experimental branch adds Internet permission for the one-time model download.
 
 Morin Keyboard is a standalone Android system keyboard. The inherited web SmartTranscriber is unchanged. There is no Morin server, paid API, INTERNET permission, or embedded secret.
 
@@ -42,3 +44,16 @@ After importing the model, dictate and tap AI in the preview. The separate priva
 This is an experimental integration, not a completed semantic feature: a real loaded Hebrew GGUF inference test and on-device UX tests are required before promoting it to primary release. The statistical and rule-only 0.2.0 remains the recommended installed version meanwhile.
 
 Experimental revision: package id `il.morin.keyboard.experimental`; label Morin Keyboard AI (Experiment). Installs beside stable Morin Keyboard and has separate storage/learning. Choose the experimental keyboard explicitly to test. The optional semantic request also includes up to 600 characters of the already-consented temporary context; the model is instructed to correct only the draft, and the guard compares the draft. It does not persist this context. The stable 0.2.0 remains the normal keyboard.
+
+
+## Experimental branch 0.4.0 — built-in model installer
+
+The app selects a pinned, public quantized Hebrew-capable model based on memory and spare storage, not an arbitrary user-provided file. No need to locate, import, convert or configure a GGUF manually. Open Morin Keyboard AI, enable/select the keyboard, grant microphone access, and tap the recommended model installation. Review the displayed download size and choose Wi-Fi (default) or explicitly authorize mobile data. Keep the app open or reopen setup after the Android download completes, so the file is verified and promoted to internal private storage. The app checks the GGUF header, exact byte count and SHA-256 identifier before an atomic rename. The model can be removed without deleting learned corrections.
+
+The application label and package remain experimental; the 0.3.0 installation can be updated in place without affecting stable 0.2.0. A small model is not guaranteed to work on every device; ARM64, available RAM, temporary storage (approximately twice the model size plus 128 MiB) and on-device speech availability matter. Automatic AI is enabled by default for normal approved dictation when a verified model is installed; the ordinary correction remains usable immediately, and only tapping Insert commits text. Disable automatic AI in setup if undesired. Private/sensitive fields do not invoke it. Voice recognition is separate from the language model.
+
+- The model licenses are Apache-2.0. Original model cards and pinned quantized source revisions/hashes are documented in the catalog and benchmark candidates. The runtime is llama.cpp; its LICENSE is included in APK assets. Model weights are downloaded directly from the pinned public source, not redistributed inside the APK.
+- Internet permission is for model download only; there is no Morin server, paid API or text upload. The separate opt-in system speech provider can use cloud recognition. Do not describe the entire APK as permission-free or universally offline before installing a compatible speech provider/pack and model.
+- Local Java checks include model selection, hash/length/magic verification, corrupt input, cancellation, semantic numeric/negation/Latin word preservation, ordinary and adaptive corrections.
+- Reproducible real-file inference test: `.github/workflows/morin-model-benchmark.yml`, `tests/semantic_bench/run_host.py` and `cases.json`. It uses a Linux CI host and native code shared with Android; small synthetic exact-match results are not real-device or comprehensive linguistic validation.
+- Follow `Chat History/Device validation checklist.md` before promoting the AI branch to production. Report model refusal/unavailability honestly; an unchanged ordinary-correction fallback is not proof of the model generating a good answer.

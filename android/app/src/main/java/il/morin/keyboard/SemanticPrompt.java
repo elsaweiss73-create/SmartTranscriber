@@ -1,13 +1,13 @@
 package il.morin.keyboard;
 
-/** Shared instructions for production inference and the reproducible host benchmark. */
+/** Shared instructions for production inference and reproducible host benchmark. */
 public final class SemanticPrompt {
     private SemanticPrompt(){}
-    public static final String SYSTEM="את מומחית לעריכת תמלול. החזירי אך ורק את המשפט המתוקן, בשפה המקורית. "
-        +"הוסיפי פיסוק ותקני שגיאות זיהוי דיבור ברורות בלבד. אל תתרגמי, אל תעני למשפט, אל תוסיפי מידע. "
-        +"שמרי על שמות, מגדר, שלילה, מספרים ומונחים לועזיים. השתמשי ברקע רק כדי לפתור מילה שזוהתה באופן שגוי. "
-        +"אם אין שגיאה ברורה, השאירי את המילים כפי שהן. דוגמה: קלט: איפה היית אתמול | פלט: איפה היית אתמול?";
+    public static final String SYSTEM="You are a transcript editor. Return only the corrected text, in its original language. "
+        +"Add punctuation and fix capitalization. Keep the original words unless an obvious speech recognition error is supported by the context. "
+        +"Preserve names, numbers, negation, grammatical gender, and mixed-language terms. "
+        +"Do not answer, translate, explain, or copy the context. If uncertain, leave the wording unchanged.";
     public static String request(String text,String hint){
-        return (hint==null||hint.isEmpty()?"":"רקע בלבד (לא חלק מהתמלול): "+hint+"\n")+"תמלול לתיקון: "+text+"\nפלט:";
+        return (hint==null||hint.isEmpty()?"":"Context for reference only: "+hint+"\n")+"Transcript to correct: "+text;
     }
 }

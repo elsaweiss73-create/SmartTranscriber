@@ -20,7 +20,7 @@ public final class LocalSemanticService {
             byte[] output=nativeCorrect(bytes(args[1]),bytes(system),bytes(request),++id,4);
             long ms=(System.nanoTime()-start)/1000000L;
             String raw=output==null?null:new String(output,StandardCharsets.UTF_8);
-            String guarded=SemanticGuard.validate(input,raw);
+            String guarded=SemanticGuard.validateContextual(input,raw,hint);
             System.out.println(parts[0]+"\t"+ms+"\t"+(guarded!=null)+"\t"+encode(raw)+"\t"+encode(guarded==null?input:guarded));
         }
     }

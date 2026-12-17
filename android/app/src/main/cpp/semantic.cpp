@@ -54,7 +54,7 @@ extern "C" JNIEXPORT jbyteArray JNICALL Java_il_morin_keyboard_LocalSemanticServ
         // Dicta's full Jinja template is not recognized by the legacy C API.
         // Restrict to the catalog filenames and reject embedded control markers.
         const bool dicta=path.find("dictalm-hebrew.gguf")!=std::string::npos;
-        const bool qwen=path.find("qwen-light.gguf")!=std::string::npos;
+        const bool qwen=path.find("qwen-light.gguf")!=std::string::npos||path.find("qwen-medium.gguf")!=std::string::npos;
         if((!dicta&&!qwen)||system.find("<|")!=std::string::npos||text.find("<|")!=std::string::npos)return nullptr;
         std::string prompt="<|im_start|>system\n"+system+"<|im_end|>\n<|im_start|>user\n"+text;
         prompt+="<|im_end|>\n<|im_start|>assistant\n";
