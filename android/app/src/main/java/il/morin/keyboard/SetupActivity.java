@@ -58,7 +58,7 @@ public final class SetupActivity extends Activity {
                 memory.clear(()->runOnUiThread(this::refreshMemory));refreshMemory();
             }).show()));
         root.addView(text("מודל שפה מקומי",21));
-        root.addView(text("Morin בחרה את DictaLM 3.0 1.7B המתמחה בעברית. ההתקנה מוצעת רק אם יש במכשיר די זיכרון ואחסון. הקובץ מזוהה מראש ומאומת עם SHA‑256 לפני התקנה. לאחר מכן התיקון מתבצע מקומית, ללא חיבור וללא דמי שימוש.",14));
+        root.addView(text("Morin בחרה את Qwen3 1.7B, שהוביל בבדיקה המשולבת; DictaLM 3.0 1.7B הוא החלופה האוטומטית למכשיר עם פחות זיכרון או מקום פנוי. ההתקנה מוצעת רק אם המכשיר מתאים לפי בדיקות האחסון והזיכרון. הקובץ מזוהה מראש ומאומת עם SHA‑256 לפני התקנה. לאחר מכן התיקון מתבצע מקומית, ללא חיבור וללא דמי שימוש.",14));
         semanticStatus=text("",14);root.addView(semanticStatus);
         installButton=button("התקן מודל מומלץ",this::confirmInstall);root.addView(installButton);
         cancelButton=button("בטל הורדה",()->{installer.cancel();refreshSemantic();});root.addView(cancelButton);
@@ -93,7 +93,7 @@ public final class SetupActivity extends Activity {
         String status=installer.status();
         ModelCatalog.Candidate recommended=installer.recommended(),installed=SemanticModelFile.installed(this);
         if(!busy&&installed==null&&recommended!=null)status+="\nהמודל שנבחר: "+recommended.name+" • "+ModelInstaller.human(recommended.bytes);
-        if(!busy&&installed==null&&recommended==null)status+="\nהמודל דורש כ־3.32 GiB זיכרון RAM כולל וכ־2.35 GB שטח פנוי זמני. התיקון הרגיל עדיין זמין.";
+        if(!busy&&installed==null&&recommended==null)status+="\nהמודל החלופי דורש לפחות כ־3.32 GiB זיכרון RAM כולל וכ־2.35 GB שטח פנוי זמני. התיקון הרגיל עדיין זמין.";
         semanticStatus.setText(status);
         installButton.setEnabled(!busy&&recommended!=null&&installed!=recommended);
         cancelButton.setVisibility(busy?View.VISIBLE:View.GONE);

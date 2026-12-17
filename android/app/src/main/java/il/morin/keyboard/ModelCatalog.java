@@ -16,11 +16,15 @@ public final class ModelCatalog {
         "EMD123/DictaLM-3.0-1.7B-Instruct-Q4_K_M-GGUF","2f41ecf9bdeb2d75ff4dd85266970402c59c14d8",
         "dictalm-3.0-1.7b-instruct-q4_k_m.gguf","68998faec0aee53a93ba116dd0a89e9857092a3e693578aff52502148a3d6707",
         1107404704L,3400L*MIB);
-    // Only the Hebrew candidate is approved for this installer. Qwen candidates
-    // remain in the reproducible benchmark; do not silently downgrade on low RAM.
-    public static Candidate[] all(){return new Candidate[]{HEBREW};}
+    // The hybrid benchmark favored Qwen3 1.7B (11/14), then DictaLM (10/14).
+    // The lighter Qwen3 0.6B did not beat the rule-only baseline (9/14) and stays excluded.
+    public static final Candidate MEDIUM=new Candidate("qwen-medium","Qwen3 1.7B (מומלץ)",
+        "ggml-org/Qwen3-1.7B-GGUF","daeb8e2d528a760970442092f6bf1e55c3b659eb",
+        "Qwen3-1.7B-Q4_K_M.gguf","d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+        1282439264L,3600L*MIB);
+    public static Candidate[] all(){return new Candidate[]{MEDIUM,HEBREW};}
     public static Candidate byId(String id){for(Candidate c:all())if(c.id.equals(id))return c;return null;}
-    /** Install the chosen model only when memory and temporary disk space allow. */
+    /** Prefer the highest scoring tested model that fits conservative RAM/storage estimates. */
     public static Candidate select(long ramBytes,long freeBytes){
         for(Candidate c:all())if(ramBytes>=c.minTotalRam&&freeBytes>=c.requiredSpareBytes())return c;
         return null;

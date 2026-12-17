@@ -32,3 +32,19 @@ Fourth source `be273fedb3033051b7f6dff1c374db6843d5eae1`: benchmark the real hyb
 
 Third run verified archive SHA-256 `64f169c066d40d6ff2a561b82a03324577cd93aed72a2bb9e22545136147e029`. DictaLM scored 8/14 exact with zero preserve-category word errors and median 3,016ms; Qwen 0.6B 6/14 and 1,328.5ms; Qwen 1.7B 6/14 and 3,029.5ms. Both Qwen alternatives failed to improve the standalone benchmark, so the installer now offers only the pinned Hebrew DictaLM candidate when memory/storage allow. The fourth benchmark compares all three with the real baseline+model flow; selection remains contingent on inspection of those results. No downgrade to the poorly performing tiny model on unsupported devices. Added a background check when the keyboard opens to resume verification of a completed download even if setup is closed. The model never has to be located manually.
 
+
+## Final model selection — full hybrid benchmark
+
+CI [49971772207](https://github.com/elsaweiss73-create/SmartTranscriber/actions/runs/49971772207), artifact 17079670103, verified ZIP SHA-256 `2651619f4e692d45d1e17d090bc46de8d2a274a01e8322022b3c027ce884124c`. Full production-like flow: standard correction, native actual pinned model, contextual guard, fallback.
+
+| Method | Exact / 14 | Reference word edit rate | Preserve-category word errors | Median host model latency |
+|---|---:|---:|---:|---:|
+| Existing deterministic correction | 9 | 0.069 | 0 | n/a |
+| + Qwen3 0.6B Q4_0 | 9 | 0.069 | 0 | 1,291 ms |
+| + DictaLM 3.0 1.7B Q4_K_M | 10 | 0.069 | 0 | 2,955.5 ms |
+| + Qwen3 1.7B Q4_K_M | 11 | 0.056 | 0 | 3,064.5 ms |
+
+The full pipeline changed the conclusion from the standalone benchmark: Qwen3 1.7B became the preferred model because it successfully corrected the context-specific synthetic term as well as capitalization, with no word regressions in the preserve category; DictaLM, a slightly smaller Hebrew-specialized model, remains a justified resource-based alternative. Qwen3 0.6B had no aggregate gain and is not offered. Both recommended models ran actual pinned verified GGUFs with the native production engine on the Linux runner. This is a small 14-case development benchmark, not a statistically generalizable claim or a physical Android run. Long/speech/self-correction and punctuation still had failure cases. The automatic editor is deliberately limited to context-supported near-spelling changes; no general free-form rewrite.
+
+The catalog now automatically selects Qwen3 1.7B if total RAM >= 3600 MiB and free temporary storage >= 2 * 1,282,439,264 + 128 MiB; otherwise DictaLM if total RAM >= 3400 MiB and free temporary storage >= 2 * 1,107,404,704 + 128 MiB. These are conservative engineering estimates, not measured phone benchmarks. Inference also checks available RAM when invoked. If neither meets requirements the app remains a fully functional ordinary correction keyboard without downloading anything. Installation requires only explicit consent to one pinned download, default Wi-Fi, with no manual GGUF selection or paid API. Local Java suite now includes 22 model selection/verification checks (15 + 44 + 23 + 22 = 104 checks total).
+
