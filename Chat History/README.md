@@ -30,3 +30,5 @@ Read the latest dated development notes and android/README.md before changing th
 - [Guard oracle diagnostic](2026-12-17%20-%20Guard%20oracle%20diagnostic.html): actual local Java test; 15/71 rule-exact, 41 of 56 errors had all target proposals blocked; false-positive name substitution documented. Real-language model CI running separately.
 
 - [Completed 71-case model benchmark](2026-12-17%20-%20Language%20challenge%20results.html): actual 142 inferences across both released models. Rule-only 15/71, Qwen 15/71, DictaLM 17/71 exact; all 8 observed-derived challenge cases failed exact. 0.4.0 is not language-quality approved. Raw model outputs, guarded corrections, digest verification and next steps recorded.
+
+- [OpenRouter cloud-first proposal and synthetic benchmark](2026-12-17%20-%20OpenRouter%20cloud-first%20benchmark.html): user directs remote semantic inference as primary on weak devices; free candidates Gemma 4 31B and Nemotron 3.5 Lightning; 48-call comparison prepared, 5 offline unit checks passed; live key/results and app changes pending.

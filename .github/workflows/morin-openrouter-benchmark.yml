@@ -1,0 +1,32 @@
+name: Morin OpenRouter zero-price synthetic benchmark
+on:
+  push:
+    branches: [morin-keyboard-local-model]
+    paths: ['tests/openrouter_bench/**', '.github/workflows/morin-openrouter-benchmark.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: morin-openrouter-synthetic-benchmark
+  cancel-in-progress: false
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run local unit checks (no network)
+        run: cd tests/openrouter_bench && python3 -m unittest -v test_run.py
+      - name: Benchmark free candidates
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python3 tests/openrouter_bench/run.py --output openrouter-benchmark-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: openrouter-synthetic-results
+          path: openrouter-benchmark-output/
+          if-no-files-found: ignore
+          retention-days: 14
