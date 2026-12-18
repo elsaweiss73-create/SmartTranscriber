@@ -1,0 +1,91 @@
+{
+  "prior_attempts": 2,
+  "additional_attempts": 24,
+  "total_attempts": 26,
+  "initial_model_31B": "HTTP 429; no successful response",
+  "models": {
+    "nvidia/nemotron-3.5-lightning:free": {
+      "planned": 24,
+      "completed": 24,
+      "counts": {
+        "all": {
+          "completed": 24,
+          "exact": 9,
+          "lexical": 14,
+          "preservation_change": 1
+        },
+        "context": {
+          "completed": 3,
+          "exact": 2,
+          "lexical": 3,
+          "preservation_change": 0
+        },
+        "lexical": {
+          "completed": 3,
+          "exact": 1,
+          "lexical": 2,
+          "preservation_change": 0
+        },
+        "punctuation": {
+          "completed": 3,
+          "exact": 1,
+          "lexical": 2,
+          "preservation_change": 0
+        },
+        "self-correction": {
+          "completed": 3,
+          "exact": 0,
+          "lexical": 0,
+          "preservation_change": 0
+        },
+        "disfluency": {
+          "completed": 3,
+          "exact": 0,
+          "lexical": 1,
+          "preservation_change": 0
+        },
+        "preserve": {
+          "completed": 5,
+          "exact": 4,
+          "lexical": 4,
+          "preservation_change": 1
+        },
+        "mixed": {
+          "completed": 1,
+          "exact": 1,
+          "lexical": 1,
+          "preservation_change": 0
+        },
+        "niqqud": {
+          "completed": 1,
+          "exact": 0,
+          "lexical": 1,
+          "preservation_change": 0
+        },
+        "compound": {
+          "completed": 2,
+          "exact": 0,
+          "lexical": 0,
+          "preservation_change": 0
+        }
+      },
+      "median_latency_ms": 2833.5
+    },
+    "google/gemma-4-26b-a4b-it:free": {
+      "planned": 23,
+      "completed": 0,
+      "counts": {},
+      "median_latency_ms": null
+    }
+  },
+  "failures": {
+    "google/gemma-4-26b-a4b-it:free": {
+      "status": 429,
+      "category": "temporarily",
+      "message": "Provider returned error",
+      "provider": "Google AI Studio",
+      "retry_after": null
+    }
+  },
+  "note": "Raw output exact and lexical match on synthetic examples; no production guard or phone test."
+}

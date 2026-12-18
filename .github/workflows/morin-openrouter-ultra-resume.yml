@@ -1,0 +1,32 @@
+name: Resume Morin OpenRouter Ultra benchmark
+on:
+  push:
+    branches: [morin-keyboard-local-model]
+    paths: ['.github/workflows/morin-openrouter-ultra-resume.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: morin-openrouter-synthetic-benchmark
+  cancel-in-progress: false
+jobs:
+  resume:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check checkpoint and quota guard (offline)
+        run: cd tests/openrouter_runs/2026-12-18 && python3 -m unittest -v test_resume.py
+      - name: Complete bounded synthetic evaluation
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python3 tests/openrouter_runs/2026-12-18/resume_ultra.py --output openrouter-ultra-resume-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: openrouter-ultra-resume-results
+          path: openrouter-ultra-resume-output/
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,1 @@
+{"requested_model": "nvidia/nemotron-3-ultra-550b-a55b:free", "returned_model": "nvidia/nemotron-3-ultra-550b-a55b:free", "provider": "Nvidia", "id": "context-legal", "category": "context", "latency_ms": 3386, "cost": 0, "output": "הסעיף הזה דורש אישור של היועץ המשפטי", "exact": false, "lexical": true, "preservation_change": false}

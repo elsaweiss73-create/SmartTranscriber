@@ -36,3 +36,5 @@ Read the latest dated development notes and android/README.md before changing th
   - CI [50082810031](https://github.com/elsaweiss73-create/SmartTranscriber/actions/runs/50082810031): 5 unit tests passed; live step stopped before inference because `OPENROUTER_API_KEY` Actions secret is missing. No live model score or charge.
 
 - [OpenRouter key setup and copyable links](2026-12-17%20-%20OpenRouter%20key%20setup%20and%20copyable%20links.html): step-by-step free account key creation; GitHub encrypted Actions secret, no public key in code; user prefers copy buttons for links. No key received, no live test yet.
+
+- [OpenRouter live benchmark and resume checkpoint](2026-12-19%20-%20OpenRouter%20live%20benchmark%20and%20interrupted%20run.html): 25 actual zero-cost replies, Gemma 31B/26B 429, Lightning 9/24 exact and 14/24 lexical, Ultra one case then environment policy block. Bounded continuation workflow and 2 offline checks added. Credential not committed, no APK change.

@@ -1,0 +1,19 @@
+{
+  "attempts": 1,
+  "planned": 48,
+  "models": {
+    "google/gemma-4-31b-it:free": {
+      "planned": 24,
+      "completed": 0,
+      "counts": {},
+      "median_latency_ms": null
+    },
+    "nvidia/nemotron-3.5-lightning:free": {
+      "planned": 24,
+      "completed": 0,
+      "counts": {},
+      "median_latency_ms": null
+    }
+  },
+  "note": "Strict reference scores on synthetic text; no production guard or phone test."
+}
